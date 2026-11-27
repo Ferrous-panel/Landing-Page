@@ -1,0 +1,48 @@
+# ==============================================================================
+# FerrousPanel Git-Deploy Manifest (ferrous-deploy.toml)
+# Supports BOTH Full-Stack Rust Backend (`Actix-Web (Rust)`) AND
+# Zero-Node.js Static SPA (`Vite + React 19 / Vue 3 SPA`) on FerrousPanel v2.5.0+
+# ==============================================================================
+
+[project]
+name = "ferrous-ecosystem-docs"
+version = "2.5.0"
+title = "FerrousPanel & FerrousX — Official Showcase & Complete Docs"
+
+# Option A (Recommended — Full-Stack Rust Backend + Embedded React 19 SPA):
+# In FerrousPanel -> Websites -> Thêm Website Mới:
+#   - Web Server Engine : FerrousX (Rust Web Server)  [or Nginx 1.26]
+#   - Framework         : Actix-Web (Rust)
+#   - Internal Port     : 8080
+#   - Git Repository    : https://github.com/<your-org>/ferrous-ecosystem-docs.git
+#   - Git Branch        : main
+# FerrousPanel automatically runs `git clone --depth 1`, `cargo build --release`
+# (which invokes `build.rs` -> `bun --bun run build` if Bun is installed, or embeds
+# the prebuilt `dist/` assets), detects `target/release/ferrous-ecosystem-docs`,
+# provisions `ferrous-app-<domain>.service` (`User=www-data`), and configures SSL!
+[deploy.rust_actix]
+framework = "Actix-Web (Rust)"
+web_server_engine = "FerrousX (Rust Web Server)"
+internal_port = 8080
+working_dir_template = "/www/wwwroot/{domain}"
+run_sub_dir = "/"
+exec_command_template = "/www/wwwroot/{domain}/target/release/ferrous-ecosystem-docs"
+workers = 4
+memory_limit_mb = 256
+ssl_enabled = true
+http3_quic = true
+websocket_enabled = false
+rate_limit_rps = 120
+create_database = false
+
+# Option B (Zero-Daemon Static SPA served directly by FerrousX `static_spa`):
+#   - Framework         : Vite + React 19 / Vue 3 SPA
+#   - Run SubDir        : /dist
+# FerrousPanel runs `bun install --no-progress && bun --bun run build` and serves `dist/`
+# directly from FerrousX in ~11.8 MB RAM with clean URLs & SPA history fallback.
+[deploy.vite_spa]
+framework = "Vite + React 19 / Vue 3 SPA"
+web_server_engine = "FerrousX (Rust Web Server)"
+run_sub_dir = "/dist"
+ssl_enabled = true
+rate_limit_rps = 120
