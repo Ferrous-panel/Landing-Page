@@ -2,12 +2,14 @@
   "name": "ferrous-ecosystem-docs",
   "version": "2.5.0",
   "private": true,
-  "description": "Trang giới thiệu & Tài liệu toàn tập FerrousPanel và FerrousX (Vite 6 + React 19 + Tailwind CSS v4 + Rust Actix-Web)",
+  "description": "Official Bilingual (VI/EN) Showcase & Documentation Portal for FerrousPanel and FerrousX — Auto-Synced Pure-Rust Ecosystem",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
+    "sync": "node scripts/sync-projects.mjs",
     "build": "vite build",
+    "build:sync": "node scripts/sync-projects.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "lint": "tsc --noEmit"
   },
@@ -17,11 +19,11 @@
     "react-dom": "^19.0.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.1",
-    "tailwindcss": "^4.3.3",
+    "@tailwindcss/vite": "^4.1.11",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tailwindcss": "^4.1.11",
     "typescript": "^5.8.2",
     "vite": "^6.2.0"
   }

@@ -4,8 +4,8 @@ version = "2.5.0"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
-description = "Official Showcase & Complete Documentation Portal for FerrousPanel & FerrousX — Actix-Web Rust Backend + Vite React 19 Frontend (Git-Deployable on FerrousPanel)"
-repository = "https://github.com/Ferrous-panel/ferrous-ecosystem-docs"
+description = "Official Bilingual (VI/EN) Showcase & Documentation Portal for FerrousPanel & FerrousX — Actix-Web Rust Backend + Vite React 19 Frontend (Auto-Synced with GitHub)"
+repository = "https://github.com/Ferrous-panel/Landing-Page"
 build = "build.rs"
 
 [[bin]]
@@ -26,7 +26,7 @@ mime_guess = "2.0"
 rust-embed = "8.5"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-tokio = { version = "1.43", features = ["rt-multi-thread", "macros", "signal"] }
+tokio = { version = "1.43", features = ["rt-multi-thread", "macros", "signal", "process", "sync"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 

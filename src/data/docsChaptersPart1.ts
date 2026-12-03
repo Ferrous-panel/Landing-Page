@@ -17,15 +17,15 @@ export const DOCS_CHAPTERS_PART_1: DocChapter[] = [
         blocks: [
           {
             type: 'paragraph',
-            text: 'Hệ sinh thái Ferrous bao gồm hai dự án mã nguồn mở viết 100% bằng Rust (yêu cầu Rust stable >= 1.89, giấy phép MIT): FerrousPanel (Control Plane quản trị máy chủ VPS toàn diện) và FerrousX (Web Server & Reverse Proxy hiệu năng cao kiêm xử lý HTTP/1.1, HTTP/2, TLS SNI, FastCGI và WebSocket).',
+            text: 'Hệ sinh thái Ferrous bao gồm hai dự án mã nguồn mở viết 100% bằng Rust (Rust stable >= 1.89): FerrousPanel (Control Plane quản trị máy chủ VPS toàn diện tích hợp giao diện song ngữ VI/EN) và FerrousX (Web Server, Reverse Proxy & L7 WAF kiến trúc Thread-Per-Core hỗ trợ Triple-Stack HTTP/1.1, HTTP/2, HTTP/3 QUIC, TLS SNI, FastCGI và WebSocket).',
           },
           {
             type: 'list',
             items: [
-              '100% Pure-Rust Binary (Zero Node.js trên VPS): Giao diện quản trị Native UI được nhúng trực tiếp vào tệp thực thi `ferrous-panel` thông qua `rust-embed` — không cần cài đặt Node.js hay npm trên máy chủ sản xuất.',
-              'Zero Fabricated Data (Không giả lập số liệu): Mọi thông số CPU, RAM, tiến trình, mạng và đĩa được đọc trực tiếp từ `/proc` và `sysinfo`. Khi máy chủ thiếu gói phần mềm hệ thống, API trả về trạng thái thực `unavailable` kèm lệnh cài đặt gợi ý (`fixHint`) và mã `HTTP 409 Conflict` thay vì báo thành công giả.',
-              'An toàn bộ nhớ & Chống leo thang đặc quyền: Toàn bộ workspace cấu hình `unsafe_code = "forbid"`, `unwrap_used = "deny"`, `expect_used = "deny"`. Mọi lệnh hệ thống chạy qua danh sách trắng `AllowedBinary` (`execve` trực tiếp, tuyệt đối không gọi `sh -c`), giới hạn bộ đệm `64 KiB` stdout/stderr và tự động rollback khi kiểm chứng sau ghi thất bại.',
-              'Linh hoạt động cơ Web kép (`nginx` ⇄ `ferrousx`): Có thể vận hành với Nginx 1.24/1.26 truyền thống hoặc chuyển sang FerrousX (~11.8 MB RAM) chỉ bằng một lệnh `fp webserver ferrousx` mà không trùng cổng và tự động khôi phục nếu kiểm tra HTTP thất bại.',
+              '100% Pure-Rust Binary (Zero Node.js trên VPS): Giao diện quản trị Native UI song ngữ Anh – Việt (`i18n.js`) cùng các trang index mặc định hiện đại được nhúng trực tiếp vào tệp thực thi `ferrous-panel` qua `rust-embed` — không cần cài đặt Node.js hay npm trên máy chủ sản xuất.',
+              'Zero Fabricated Data & Cài đặt Runtime 1 Chạm: Mọi thông số CPU, RAM, tiến trình, mạng và đĩa được đọc trực tiếp từ `/proc` và `sysinfo`. Khi máy chủ thiếu gói phần mềm mở rộng (như Edge Cloud WASI/OCI/WireGuard), API trả về trạng thái thực kèm nút cài đặt 1 chạm và mã `HTTP 409 Conflict` thay vì báo thành công giả.',
+              'An toàn bộ nhớ & Chống leo thang đặc quyền: Toàn bộ workspace cấu hình `unsafe_code = "forbid"`, `unwrap_used = "deny"`, `expect_used = "deny"`. Mọi lệnh hệ thống chạy qua danh sách trắng `AllowedBinary` (`execve` trực tiếp, tuyệt đối không gọi `sh -c`), đồng bộ trực tuyến khi xóa/sửa tệp (tự dọn symlink, nạp lại daemon & xóa PHP OPcache) và tự động rollback khi kiểm chứng thất bại.',
+              'Linh hoạt động cơ Web kép (`nginx` ⇄ `ferrousx`): Có thể vận hành với Nginx 1.24/1.26 truyền thống hoặc chuyển sang FerrousX (~11.8 MB RAM, nạp nóng `ArcSwap` RCU < 50 µs) chỉ bằng một lệnh `fp webserver ferrousx` mà không trùng cổng.',
             ],
           },
           {
@@ -51,22 +51,22 @@ export const DOCS_CHAPTERS_PART_1: DocChapter[] = [
               {
                 bin: 'ferrous-panel',
                 path: '/usr/local/bin/ferrous-panel',
-                role: 'Daemon Control Plane (Actix-Web 4.9 + SQLite WAL + Embedded UI + Quản trị dịch vụ).',
+                role: 'Daemon Control Plane (Actix-Web 4.9 + SQLite WAL + Embedded EN/VI UI + Triple-Mode SQL Proxy).',
               },
               {
                 bin: 'fp / ferrous',
                 path: '/usr/local/bin/fp',
-                role: 'Symlink CLI quản trị nhanh trên terminal với 19 tác vụ vận hành cốt lõi.',
+                role: 'Symlink CLI quản trị nhanh trên terminal với 19 tác vụ vận hành cốt lõi (gồm cả `fp ssl` & `fp update`).',
               },
               {
                 bin: 'ferrousx-bin',
                 path: '/usr/local/bin/ferrousx-bin',
-                role: 'Pure-Rust HTTP/HTTPS/FastCGI/WebSocket Web Server & Reverse Proxy daemon.',
+                role: 'Pure-Rust HTTP/1.1 · H2 · H3 QUIC · TLS · FastCGI · WebSocket Web Server & 64-Shard GCRA WAF daemon.',
               },
               {
-                bin: 'ferrousx-ctl (fx)',
-                path: '/usr/local/bin/ferrousx-ctl',
-                role: 'Công cụ CLI điều khiển FerrousX qua Unix Domain Socket `/run/ferrousx/panel-admin.sock`.',
+                bin: 'fx / ferrousx-admin / ferrousx-ctl',
+                path: '/usr/local/bin/fx',
+                role: 'Bảng điều khiển Terminal tương tác (`[1]`–`[12]`) & CLI điều khiển FerrousX qua UDS `/run/ferrousx/panel-admin.sock`.',
               },
             ],
           },
@@ -74,21 +74,21 @@ export const DOCS_CHAPTERS_PART_1: DocChapter[] = [
             type: 'code',
             language: 'text',
             filename: 'Sơ đồ luồng kết nối kiến trúc',
-            code: `Internet (HTTP :80 / HTTPS :443)
+            code: `Internet / Cloudflare (TCP :80 / TLS :443 / UDP QUIC :443)
         │
         ▼
 ┌──────────────────────────────────────────────────────────────┐
 │  FerrousX (Pure-Rust ~11.8MB)   HOẶC   Nginx 1.26            │
 │  • Static SPA (Clean URLs)  • Reverse Proxy (WS)  • PHP-FPM  │
-│  • Token-Bucket Rate Limit  • ACME /www/acme      • TLS SNI  │
+│  • 64-Shard GCRA L7 WAF     • ACME /www/acme      • TLS SNI  │
 └───────────────┬──────────────────────────────┬───────────────┘
                 │ UDS IPC (SO_PEERCRED+Token)  │ Upstream Proxy
                 ▼                              ▼
 ┌───────────────────────────────┐   ┌──────────────────────────┐
 │ FerrousPanel (:8443 Loopback) │   │ Systemd Sandbox Apps     │
-│ • Actix-Web 4.9 + Argon2id    │──▶│ • Rust (Actix/Axum)      │
-│ • SQLite WAL + SafePath       │   │ • Bun/Deno Zero-Node SSR │
-│ • FerrousAdmin (/phpadmin/)   │   │ • PHP 8.4–7.4 / Python   │
+│ • Actix-Web 4.9 + EN/VI UI    │──▶│ • Rust (Actix/Axum)      │
+│ • FPSql + Myphpadmin + pgAdmin│   │ • Bun/Deno Zero-Node SSR │
+│ • SafePath + Allowlist execve │   │ • PHP 8.4–7.4 / Python   │
 └───────────────────────────────┘   └──────────────────────────┘`,
           },
         ],
@@ -338,11 +338,11 @@ enabled = true`,
     slug: 'ferrousx-ipc',
     chapterNumber: 4,
     category: 'FerrousX Engine',
-    title: 'FerrousX UDS Admin IPC & CLI ferrousx-ctl (fx)',
+    title: 'FerrousX UDS Admin IPC & Bảng Điều Khiển Terminal fx',
     summary:
-      'Giao thức điều khiển nội bộ độ trễ micro-giây qua /run/ferrousx/panel-admin.sock: xác thực hạt nhân SO_PEERCRED + khóa 256-bit admin.token, RCU hot-reload và bảng lệnh fx.',
-    readTime: '7 phút đọc',
-    keywords: ['ipc', 'panel-admin.sock', 'admin.token', 'so_peercred', 'ferrousx-ctl', 'fx', 'rcu reload'],
+      'Giao thức điều khiển độ trễ micro-giây qua /run/ferrousx/panel-admin.sock: xác thực SO_PEERCRED + khóa 256-bit admin.token, ArcSwap RCU < 50 µs và Bảng điều khiển tương tác sudo fx ([1]–[12]).',
+    readTime: '8 phút đọc',
+    keywords: ['ipc', 'panel-admin.sock', 'admin.token', 'so_peercred', 'ferrousx-ctl', 'ferrousx-admin', 'fx', 'rcu reload'],
     sections: [
       {
         id: 'uds-security',
@@ -354,28 +354,35 @@ enabled = true`,
               'Chống tấn công Symlink & Staging nguyên tử: Thư mục cha được kiểm tra không phải symlink (`0o750`), socket được khởi tạo trong thư mục tạm `0o700`, đặt quyền `0o600`/`0o660` rồi `rename` nguyên tử sang `/run/ferrousx/panel-admin.sock`.',
               'Xác thực kép SO_PEERCRED + 256-bit Token: Kiểm tra trực tiếp `uid`/`gid` của tiến trình gọi từ nhân Linux kết hợp so sánh hằng thời gian (`subtle::ConstantTimeEq`) với khóa 256-bit trong `/etc/ferrousx/admin.token` (`0600`).',
               'Phân quyền RBAC & Chống vét cạn: Hỗ trợ vai trò `FullAdmin` và `ReadOnly` (chỉ được phép gọi `status`); `BruteForceGuard` tự động khóa theo từng `uid` khi sai khóa liên tiếp.',
-              'Zero-Downtime RCU Hot-Reload: Khi nhận lệnh `reload`, `panel_sync`, `vhost_add` hoặc `vhost_del`, FerrousX nạp và kiểm tra toàn bộ bundle mới rồi hoán đổi con trỏ `Arc<RwLock<Arc<LoadedBundle>>>` nguyên tử, tăng `epoch` mà không ngắt bất kỳ kết nối HTTP/WebSocket nào đang mở. Nếu socket không khả dụng, FerrousPanel tự động chuyển dự phòng sang tín hiệu `SIGHUP`.',
+              'Zero-Downtime ArcSwap RCU Hot-Reload (< 50 µs): Khi nhận lệnh `reload`, `panel_sync`, `vhost_add` hoặc `vhost_del`, FerrousX nạp và kiểm tra toàn bộ bundle mới rồi hoán đổi con trỏ nguyên tử, tăng `epoch` mà không ngắt bất kỳ kết nối HTTP/2, HTTP/3 hay WebSocket nào đang mở.',
             ],
           },
         ],
       },
       {
         id: 'fx-cli',
-        heading: '4.2 Toàn bộ lệnh CLI ferrousx-ctl (bí danh: fx)',
+        heading: '4.2 Bảng điều khiển tương tác sudo fx ([1]–[12]) & Lệnh nhanh CLI',
         blocks: [
+          {
+            type: 'paragraph',
+            text: 'Gõ `sudo fx` (hoặc `sudo ferrousx-admin` / `sudo ferrousx-ctl admin`) trên terminal VPS để mở menu quản trị tương tác từ `[1]` đến `[12]`, hoặc gọi trực tiếp từng lệnh quản trị nhanh:',
+          },
           {
             type: 'code',
             language: 'bash',
-            filename: 'Sử dụng công cụ điều khiển FerrousX (fx / ferrousx-ctl)',
-            code: `sudo fx status                      # Truy vấn số liệu thời gian thực (epoch, reqs, 429, WAF, PHP-FPM)
+            filename: 'Quản trị trực tiếp FerrousX trên Terminal VPS (fx / ferrousx-admin)',
+            code: `sudo fx                             # Mở Bảng điều khiển tương tác Terminal ([1] -> [12])
+sudo fx info                        # Hoặc sudo fx status: xem Ports (:80/:443/:888), RCU Epoch & WAF
 sudo fx test                        # Kiểm tra cú pháp ferrousx.toml + sites/*.toml + chứng chỉ TLS
-sudo fx reload                      # Kích hoạt Zero-Downtime RCU hot-reload ngay lập tức
-sudo fx sync                        # Đồng bộ toàn bộ cấu hình từ FerrousPanel (panel_sync)
-sudo fx vhost-add docs.example.com  # Thông báo thêm/cập nhật tên miền VHost
-sudo fx vhost-del docs.example.com  # Thông báo gỡ bỏ tên miền VHost
-sudo fx cache                       # Xem thống kê bộ nhớ đệm FastCGI / pass-through
-sudo fx token                       # Kiểm tra trạng thái tệp khóa /etc/ferrousx/admin.token
-sudo fx token --rotate              # Sinh mới khóa 256-bit ngẫu nhiên (0600, nạp nóng tức thì)`,
+sudo fx reload                      # Nạp nóng ArcSwap RCU < 50 µs Zero-Downtime
+sudo fx panel-sync                  # Đồng bộ tức thì với FerrousPanel (panel.env, admin.json, sites/*.toml)
+sudo fx pma-restart                 # Khởi động lại dịch vụ phpMyAdmin nội bộ
+sudo fx vhost list                  # Liệt kê danh sách VirtualHosts, SSL & chế độ WAF
+sudo fx vhost add app.com --root /www/wwwroot/app.com --php 8.3
+sudo fx vhost del app.com           # Gỡ bỏ cấu hình VirtualHost và nạp lại định tuyến
+sudo fx token --rotate              # Xoay vòng khóa 256-bit /etc/ferrousx/admin.token (0600)
+sudo fx repair                      # Tự động kiểm tra & sửa chữa quyền tệp, SSL và systemd unit
+sudo fx harden                      # Áp dụng tối ưu hóa Kernel Sysctl (TCP BBR, SYN Cookies, QUIC Buffers)`,
           },
           {
             type: 'code',

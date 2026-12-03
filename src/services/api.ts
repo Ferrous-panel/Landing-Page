@@ -1,14 +1,15 @@
-import { ALL_DOC_CHAPTERS } from '../data';
+import { getDocChapters } from '../data';
+import { UI_STRINGS } from '../i18n/ui';
 import {
   InstallBuilderInput,
   InstallBuilderOutput,
+  Language,
   VhostPreviewInput,
   VhostPreviewOutput,
 } from '../types';
 
 export interface BackendStatus {
   online: boolean;
-  modeLabel: string;
   uptimeSeconds?: number;
 }
 
@@ -19,23 +20,24 @@ export async function probeRustBackend(): Promise<BackendStatus> {
       headers: { Accept: 'application/json' },
     });
     if (!res.ok) {
-      return { online: false, modeLabel: 'Zero-Node Static SPA Mode' };
+      return { online: false };
     }
     const data = (await res.json()) as { status?: string; uptimeSeconds?: number };
     if (data.status === 'ok') {
       return {
         online: true,
-        modeLabel: 'Actix-Web Rust API Live',
         uptimeSeconds: data.uptimeSeconds,
       };
     }
   } catch {
     // Running in Static SPA / Local Preview mode without Actix-Web upstream
   }
-  return { online: false, modeLabel: 'Zero-Node Static SPA Mode' };
+  return { online: false };
 }
 
 export function buildInstallCommandLocal(req: InstallBuilderInput): InstallBuilderOutput {
+  const lang: Language = req.lang === 'en' ? 'en' : 'vi';
+  const dict = UI_STRINGS[lang].installBuilder;
   const flags: string[] = [];
   const warnings: string[] = [];
 
@@ -46,18 +48,14 @@ export function buildInstallCommandLocal(req: InstallBuilderInput): InstallBuild
   const cleanBind = req.bind.trim() || '127.0.0.1';
   let port = req.port || 8443;
   if (port === 80 || port === 443) {
-    warnings.push(
-      'Cổng 80 và 443 được dành riêng cho Website trên FerrousX/Nginx; tự động chuyển cổng Panel về 8443.'
-    );
+    warnings.push(dict.warnReservedPorts);
     port = 8443;
   }
 
   if (cleanBind !== '127.0.0.1' && cleanBind !== '::1') {
     flags.push(`--bind ${cleanBind}`);
     if (!req.domain.trim()) {
-      warnings.push(
-        'Cảnh báo bảo mật: Bind công khai (0.0.0.0) chưa gắn domain HTTPS sẽ truyền HTTP không mã hóa cho tới khi chạy `sudo fp ssl`.'
-      );
+      warnings.push(dict.warnPublicBindNoTls);
     }
   }
 
@@ -123,6 +121,8 @@ export async function generateInstallCommand(
 }
 
 export function buildVhostPreviewLocal(req: VhostPreviewInput): VhostPreviewOutput {
+  const lang: Language = req.lang === 'en' ? 'en' : 'vi';
+  const dict = UI_STRINGS[lang].vhostBuilder;
   const cleaned = req.domain
     .trim()
     .toLowerCase()
@@ -203,14 +203,14 @@ ${rateApply}${nginxLocation}
 `;
 
   const execStart = req.framework.includes('Rust')
-    ? `/www/wwwroot/${domain}/target/release/ferrous-ecosystem-docs`
+    ? `/www/wwwroot/${domain}/target/release/app`
     : req.framework.includes('Next.js')
     ? `/usr/local/bin/bun /www/wwwroot/${domain}/.next/standalone/server.js`
     : `/usr/local/bin/bun --bun run start`;
 
   const systemdUnit =
     isStatic || isPhp
-      ? `# Chế độ ${modeKind} được phục vụ trực tiếp bởi FerrousX / Nginx (không cần tiến trình systemd phụ)`
+      ? dict.staticSystemdComment(modeKind)
       : `${req.gitRepoUrl.trim() ? `# Source Git Repo: ${req.gitRepoUrl.trim()}\n` : ''}[Unit]
 Description=FerrousPanel App ${slug} (${domain})
 After=network.target
@@ -267,11 +267,16 @@ export async function generateVhostPreview(
   return buildVhostPreviewLocal(input);
 }
 
-export function searchDocsLocal(rawQuery: string) {
+export function searchDocsLocal(rawQuery: string, lang: Language = 'vi') {
+  const chapters = getDocChapters(lang);
+  const altChapters = getDocChapters(lang === 'vi' ? 'en' : 'vi');
+  const altBySlug = new Map(altChapters.map((c) => [c.slug, c]));
+
   const q = rawQuery.trim().toLowerCase();
   if (!q) {
-    return ALL_DOC_CHAPTERS.map((ch) => ({
+    return chapters.map((ch) => ({
       slug: ch.slug,
+      chapterNumber: ch.chapterNumber,
       category: ch.category,
       title: ch.title,
       summary: ch.summary,
@@ -280,28 +285,41 @@ export function searchDocsLocal(rawQuery: string) {
   }
 
   const terms = q.split(/\s+/);
-  const scored = ALL_DOC_CHAPTERS.map((ch) => {
-    let score = 0;
-    const bodyText = ch.sections
-      .map((s) => `${s.heading} ${s.blocks.map((b) => `${b.text || ''} ${b.code || ''} ${(b.items || []).join(' ')}`).join(' ')}`)
-      .join(' ')
-      .toLowerCase();
+  const scored = chapters
+    .map((ch) => {
+      let score = 0;
+      const alt = altBySlug.get(ch.slug);
+      const bodyText = ch.sections
+        .map(
+          (s) =>
+            `${s.heading} ${s.blocks
+              .map((b) => `${b.text || ''} ${b.code || ''} ${(b.items || []).join(' ')}`)
+              .join(' ')}`
+        )
+        .join(' ')
+        .toLowerCase();
+      const altText = alt
+        ? `${alt.title} ${alt.summary} ${alt.keywords.join(' ')}`.toLowerCase()
+        : '';
 
-    for (const t of terms) {
-      if (ch.slug.includes(t)) score += 14;
-      if (ch.title.toLowerCase().includes(t)) score += 12;
-      if (ch.keywords.some((k) => k.toLowerCase().includes(t))) score += 9;
-      if (ch.summary.toLowerCase().includes(t)) score += 6;
-      if (bodyText.includes(t)) score += 4;
-    }
-    return {
-      slug: ch.slug,
-      category: ch.category,
-      title: ch.title,
-      summary: ch.summary,
-      score,
-    };
-  }).filter((item) => item.score > 0);
+      for (const t of terms) {
+        if (ch.slug.includes(t)) score += 14;
+        if (ch.title.toLowerCase().includes(t)) score += 12;
+        if (ch.keywords.some((k) => k.toLowerCase().includes(t))) score += 9;
+        if (ch.summary.toLowerCase().includes(t)) score += 6;
+        if (bodyText.includes(t)) score += 4;
+        if (altText.includes(t)) score += 3;
+      }
+      return {
+        slug: ch.slug,
+        chapterNumber: ch.chapterNumber,
+        category: ch.category,
+        title: ch.title,
+        summary: ch.summary,
+        score,
+      };
+    })
+    .filter((item) => item.score > 0);
 
   return scored.sort((a, b) => b.score - a.score);
 }

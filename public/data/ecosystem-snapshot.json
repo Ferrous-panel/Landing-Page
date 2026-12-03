@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 2,
+  "syncedAt": "2026-12-03T08:25:07.802Z",
+  "syncSource": "github-upstream",
+  "ecosystem": {
+    "version": "2.5.0",
+    "rustMinVersion": "1.89+",
+    "supportedOs": [
+      "Ubuntu 22.04 LTS (Jammy)",
+      "Ubuntu 24.04 LTS (Noble)"
+    ],
+    "supportedArch": [
+      "x86_64 (amd64)",
+      "aarch64 (arm64)"
+    ],
+    "metrics": {
+      "vi": [
+        {
+          "label": "Mức tiêu thụ RAM FerrousX",
+          "value": "~11.8 MB",
+          "detail": "Kiến trúc Thread-Per-Core & nạp nóng ArcSwap RCU < 50 µs"
+        },
+        {
+          "label": "Phụ thuộc Node.js trên VPS",
+          "value": "0 Bytes",
+          "detail": "100% Pure-Rust Binary nhúng giao diện song ngữ VI/EN qua rust-embed"
+        },
+        {
+          "label": "Quản trị SQL & Runtimes",
+          "value": "3 SQL Studios · 23+ FW",
+          "detail": "FPSql + Myphpadmin + pgAdmin 4 SSO · Rust, Vite/React 19, Next 15, PHP 8.4"
+        },
+        {
+          "label": "An toàn bộ nhớ & Thực thi",
+          "value": "100% Safe Rust",
+          "detail": "#![forbid(unsafe_code)] · Allowlist execve · 64-Shard GCRA L7 WAF"
+        }
+      ],
+      "en": [
+        {
+          "label": "FerrousX Memory Footprint",
+          "value": "~11.8 MB",
+          "detail": "Thread-Per-Core architecture & sub-50µs ArcSwap RCU hot-reload"
+        },
+        {
+          "label": "Node.js Runtime on VPS",
+          "value": "0 Bytes",
+          "detail": "100% Pure-Rust single binary with embedded EN/VI UI via rust-embed"
+        },
+        {
+          "label": "SQL Studios & Git Runtimes",
+          "value": "3 SQL Studios · 23+ FW",
+          "detail": "FPSql + Myphpadmin + pgAdmin 4 SSO · Rust, Vite/React 19, Next 15, PHP 8.4"
+        },
+        {
+          "label": "Memory & Execution Safety",
+          "value": "100% Safe Rust",
+          "detail": "#![forbid(unsafe_code)] · Allowlist execve · 64-Shard GCRA L7 WAF"
+        }
+      ]
+    },
+    "comparisonRows": {
+      "vi": [
+        {
+          "criterion": "Ngôn ngữ nhân & Phụ thuộc máy chủ",
+          "ferrous": "100% Pure-Rust (ferrous-panel + ferrousx-bin), 0 Node.js / 0 Python daemon, giao diện VI/EN tích hợp sẵn",
+          "legacy": "Python / PHP / Node.js nặng nề, kéo theo hàng trăm gói phụ thuộc dễ xung đột"
+        },
+        {
+          "criterion": "Độ trung thực số liệu & Trạng thái lỗi",
+          "ferrous": "Đọc thật từ /proc & sysinfo; thiếu runtime báo HTTP 409 kèm nút cài đặt 1 chạm & lệnh gợi ý",
+          "legacy": "Thường ẩn lỗi shell hoặc hiển thị chỉ số giả lập khi thiếu công cụ nền"
+        },
+        {
+          "criterion": "Thực thi lệnh đặc quyền & Chống SSRF",
+          "ferrous": "Allowlist execve + `--` chống flag injection, SafePath + ghim IP chống SSRF & Trusted Proxy CIDR",
+          "legacy": "Gọi chuỗi `sh -c` dễ tổn thương command injection và path traversal"
+        },
+        {
+          "criterion": "Web Server, HTTP/3 & Nạp nóng cấu hình",
+          "ferrous": "Kép Nginx ⇄ FerrousX (HTTP/1.1 + H2 + H3 QUIC, UDS IPC + ArcSwap RCU < 50µs, 64-Shard WAF)",
+          "legacy": "Cố định 1 web server, reload toàn cục dễ gây gián đoạn kết nối nếu lỗi cú pháp"
+        },
+        {
+          "criterion": "Triển khai Git & Frontend hiện đại",
+          "ferrous": "Git Clone/Pull an toàn + tự build Cargo & Bun/Tailwind CLI (Zero-Node.js) + 1-click Edge Cloud",
+          "legacy": "Phải cài Node.js/npm thủ công, cấu hình PM2 và reverse proxy rời rạc"
+        },
+        {
+          "criterion": "Quản trị Cơ sở dữ liệu SQL",
+          "ferrous": "Bộ 3 song hành: FPSql (/phpadmin/), Myphpadmin (/phpmyadmin/) & pgAdmin 4 (/pgadmin/) đồng bộ 2 chiều + SSO",
+          "legacy": "Chỉ có phpMyAdmin rời rạc, thiếu pgAdmin SSO và dễ lộ mật khẩu trên argv khi backup"
+        }
+      ],
+      "en": [
+        {
+          "criterion": "Core Language & Host Footprint",
+          "ferrous": "100% Pure-Rust (ferrous-panel + ferrousx-bin), 0 Node.js / 0 Python daemons, built-in EN/VI UI",
+          "legacy": "Heavy Python / PHP / Node.js daemons pulling hundreds of fragile runtime packages"
+        },
+        {
+          "criterion": "Telemetry Fidelity & Capability Probing",
+          "ferrous": "Reads real /proc & sysinfo metrics; missing runtimes return HTTP 409 with 1-click installers & fixHints",
+          "legacy": "Frequently masks shell failures or renders placeholder metrics when host tools are absent"
+        },
+        {
+          "criterion": "Privileged Execution & SSRF Defense",
+          "ferrous": "Allowlisted execve + `--` flag-injection guard, SafePath confinement + IP-pinned SSRF & CIDR shields",
+          "legacy": "String-interpolated `sh -c` invocations vulnerable to command injection and symlink traversal"
+        },
+        {
+          "criterion": "Web Engine, HTTP/3 & Hot-Reload",
+          "ferrous": "Dual Nginx ⇄ FerrousX (HTTP/1.1 + H2 + H3 QUIC, UDS IPC + <50µs ArcSwap RCU, 64-Shard WAF)",
+          "legacy": "Locked to a single web server; full process reloads risk dropping active connections on config errors"
+        },
+        {
+          "criterion": "Git Auto-Deploy & Modern Toolchains",
+          "ferrous": "Safe Git Clone/Pull + automated Cargo & Bun/Tailwind CLI builds (Zero-Node.js) + 1-click Edge Cloud",
+          "legacy": "Requires manual Node.js/npm setup, external PM2 process managers, and manual proxy wiring"
+        },
+        {
+          "criterion": "SQL Database Administration",
+          "ferrous": "Triple-Studio: FPSql (/phpadmin/), Myphpadmin (/phpmyadmin/) & pgAdmin 4 (/pgadmin/) with 2-way sync + SSO",
+          "legacy": "Standalone phpMyAdmin only, no integrated pgAdmin 4 SSO, often leaks credentials via CLI flags"
+        }
+      ]
+    }
+  },
+  "projects": [
+    {
+      "id": "ferrous-panel",
+      "name": "FerrousPanel",
+      "owner": "Ferrous-panel",
+      "repo": "Ferrous-Panel",
+      "repoUrl": "https://github.com/Ferrous-panel/Ferrous-Panel",
+      "description": "Next-gen server & container management web panel powered by Rust. Fast, safe, and easy to deploy. #Webpanel #rust #ferrouspanel #ferrousx #webserver",
+      "version": "2.5.0",
+      "rustVersion": "1.89",
+      "edition": "2021",
+      "license": "MIT",
+      "defaultBranch": "main",
+      "stars": 1,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-11-28T06:01:08Z",
+      "latestRelease": null,
+      "latestCommit": {
+        "sha": "dc951ae99ef92e0b2ff38fd444c5c34c043607bb",
+        "shortSha": "dc951ae",
+        "message": "fix(update): replace pipe sed delimiter colliding with Rust || operator",
+        "type": "fix",
+        "scope": "update",
+        "date": "2026-11-28T06:01:06Z",
+        "author": "FerrousPanel Contributors",
+        "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/dc951ae99ef92e0b2ff38fd444c5c34c043607bb"
+      },
+      "recentCommits": [
+        {
+          "sha": "dc951ae99ef92e0b2ff38fd444c5c34c043607bb",
+          "shortSha": "dc951ae",
+          "message": "fix(update): replace pipe sed delimiter colliding with Rust || operator",
+          "type": "fix",
+          "scope": "update",
+          "date": "2026-11-28T06:01:06Z",
+          "author": "FerrousPanel Contributors",
+          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/dc951ae99ef92e0b2ff38fd444c5c34c043607bb"
+        },
+        {
+          "sha": "c1ac85e25be2e8a341cbc5fe532fd1645ab7c7a3",
+          "shortSha": "c1ac85e",
+          "message": "fix(pgadmin): pin verified 9.18 wheel bundles, fix namespace bootstrap & auto-heal",
+          "type": "fix",
+          "scope": "pgadmin",
+          "date": "2026-11-28T05:48:06Z",
+          "author": "FerrousPanel Contributors",
+          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/c1ac85e25be2e8a341cbc5fe532fd1645ab7c7a3"
+        },
+        {
+          "sha": "2052fc2224667700da04b260b02cf5d953b7084a",
+          "shortSha": "2052fc2",
+          "message": "fix(files,apps): ensure File Manager delete removes symlinks/read-only artifacts and syncs live web server, build root, systemd daemon & PHP OPcache",
+          "type": "fix",
+          "scope": "files,apps",
+          "date": "2026-11-28T04:39:52Z",
+          "author": "FerrousPanel Contributors",
+          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/2052fc2224667700da04b260b02cf5d953b7084a"
+        },
+        {
+          "sha": "346aa6b4c564d170090bbf6dffab291de4ee1ccc",
+          "shortSha": "346aa6b",
+          "message": "feat(db,ui,web): fix Myphpadmin pmadb/port bugs, rename FPSql & Database, integrate pgAdmin 4 SSO & 2-way Postgres sync, add EN/VI i18n, and style default index pages",
+          "type": "feat",
+          "scope": "db,ui,web",
+          "date": "2026-11-27T10:16:40Z",
+          "author": "FerrousPanel Contributors",
+          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/346aa6b4c564d170090bbf6dffab291de4ee1ccc"
+        },
+        {
+          "sha": "018fe7dc357936e40705cb06268e77f1f70aab8d",
+          "shortSha": "018fe7d",
+          "message": "feat(edge,ui): add 1-click Edge Cloud runtime installers and fix mobile topbar scroll",
+          "type": "feat",
+          "scope": "edge,ui",
+          "date": "2026-11-27T05:15:57Z",
+          "author": "FerrousPanel Contributors",
+          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/018fe7dc357936e40705cb06268e77f1f70aab8d"
+        },
+        {
+          "sha": "f68b792a095d19b713bf5c28ac9089047b08b61d",
+          "shortSha": "f68b792",
+          "message": "fix(cli,updater): prevent 64 KiB stdout truncation of update.sh during fp update",
+          "type": "fix",
+          "scope": "cli,updater",
+          "date": "2026-11-27T04:54:35Z",
+          "author": "FerrousPanel Contributors",
+          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/f68b792a095d19b713bf5c28ac9089047b08b61d"
+        }
+      ],
+      "binaryNames": [
+        "ferrous-panel",
+        "fp",
+        "ferrous"
+      ],
+      "memoryFootprint": "~16–24 MB RSS",
+      "stackLine": "crates/ferrous-panel • Actix-Web 4.9 + SQLite WAL + Argon2id",
+      "coreStack": [
+        "Actix-Web 4.9",
+        "Tokio 1.43",
+        "SQLite 3 WAL (rusqlite)",
+        "Argon2id + OsRng",
+        "rust-embed 8.5",
+        "Rustls 0.23"
+      ],
+      "docSlugPrimary": "installation",
+      "docSlugSecondary": "cli-reference",
+      "i18n": {
+        "vi": {
+          "roleBadge": "Control Plane",
+          "tagline": "Bảng điều khiển quản trị VPS Ubuntu 100% Pure-Rust — Zero Node.js trên máy chủ",
+          "summary": "Đóng gói toàn bộ REST API, cơ sở dữ liệu cấu hình SQLite WAL, công cụ CLI `fp` (19 lệnh) và giao diện Web song ngữ (VI/EN) vào một binary Rust duy nhất mà không cần Node.js trên máy chủ.",
+          "highlights": [
+            "Triple-Mode SQL & Database Studio: tích hợp đồng thời Pure-Rust FPSql & Database (/phpadmin/), Myphpadmin 5.2.3 (/phpmyadmin/ cổng nội bộ 18889) và pgAdmin 4 (/pgadmin/) kèm đồng bộ 2 chiều & tự động đăng nhập SSO.",
+            "Giao diện Native UI song ngữ Anh – Việt (EN/VI i18n) nhúng trực tiếp qua rust-embed; trang index mặc định hiện đại và trình cài đặt 1 chạm cho Edge Cloud runtimes (Wasmtime, Podman/Docker, WireGuard).",
+            "Bảo mật thực thi tuyệt đối: mật khẩu Argon2id (0600), phiên 32-byte OsRng SHA-256, thực thi đặc quyền qua allowlist execve (không dùng sh -c) kèm kiểm chứng readback & tự động rollback.",
+            "Git Auto-Deploy cho 23+ Framework: tự cài git, chống flag-injection, tự động build Cargo (Rust) hoặc Bun/Tailwind CLI (Zero-Node.js) và giám sát systemd.",
+            "Trọn bộ vận hành: SafePath File Manager chống SSRF/Zip-Slip, SSL Let’s Encrypt tự động trên cả site lẫn cổng Panel :8443 (`fp ssl`), Multi-PHP (8.4–7.4), Mail DKIM RSA-2048, UFW Anti-Lockout & Zstd Backup."
+          ],
+          "primaryCta": "Xem tài liệu FerrousPanel",
+          "secondaryCta": "Tra cứu 19 lệnh CLI `fp` →"
+        },
+        "en": {
+          "roleBadge": "Control Plane",
+          "tagline": "100% Pure-Rust Ubuntu VPS Control Panel — Zero Node.js on Production Servers",
+          "summary": "Packs the entire REST API, SQLite WAL state store, 19-command `fp` terminal CLI, and bilingual (EN/VI) Native Web UI into a single self-contained Rust binary with zero Node.js runtime overhead.",
+          "highlights": [
+            "Triple-Mode SQL & Database Studio: runs Pure-Rust FPSql & Database (/phpadmin/), Myphpadmin 5.2.3 (/phpmyadmin/ on unprivileged port 18889), and pgAdmin 4 (/pgadmin/) side by side with 2-way sync and Panel SSO.",
+            "Built-in EN/VI bilingual Native UI via rust-embed, styled default site index pages, and 1-click Edge Cloud runtime installers (Wasmtime WASI, Podman/Docker OCI, WireGuard).",
+            "Hardened execution model: Argon2id password hashing (0600), 32-byte OsRng SHA-256 sessions, allowlisted execve command runner (zero sh -c) with readback verification and automatic rollback.",
+            "Git Auto-Deploy across 23+ Runtimes: safe shallow clone with flag-injection defense, automated `cargo build --release` & `bun --bun run build` (Zero-Node.js), and sandboxed systemd units.",
+            "Full operations suite: SafePath File Manager (SSRF & Zip-Slip shield), persistent Let’s Encrypt SSL on websites and Panel port :8443 (`fp ssl`), Multi-PHP (8.4–7.4), RSA-2048 DKIM Mail, UFW Anti-Lockout & Zstd Backups."
+          ],
+          "primaryCta": "Explore FerrousPanel Docs",
+          "secondaryCta": "Browse 19 `fp` CLI commands →"
+        }
+      }
+    },
+    {
+      "id": "ferrousx",
+      "name": "FerrousX",
+      "owner": "Ferrous-panel",
+      "repo": "FerrousX",
+      "repoUrl": "https://github.com/Ferrous-panel/FerrousX",
+      "description": "FerrousX Web Server",
+      "version": "0.1.0",
+      "rustVersion": "1.85",
+      "edition": "2024",
+      "license": "Apache-2.0",
+      "defaultBranch": "main",
+      "stars": 1,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-11-19T12:40:13Z",
+      "latestRelease": null,
+      "latestCommit": {
+        "sha": "48659720268e99940c8c8026c4ba58a2db21183b",
+        "shortSha": "4865972",
+        "message": "refactor: standardize environment configuration management",
+        "type": "refactor",
+        "scope": "",
+        "date": "2026-11-19T12:40:12Z",
+        "author": "Ferrous Digital",
+        "url": "https://github.com/Ferrous-panel/FerrousX/commit/48659720268e99940c8c8026c4ba58a2db21183b"
+      },
+      "recentCommits": [
+        {
+          "sha": "48659720268e99940c8c8026c4ba58a2db21183b",
+          "shortSha": "4865972",
+          "message": "refactor: standardize environment configuration management",
+          "type": "refactor",
+          "scope": "",
+          "date": "2026-11-19T12:40:12Z",
+          "author": "Ferrous Digital",
+          "url": "https://github.com/Ferrous-panel/FerrousX/commit/48659720268e99940c8c8026c4ba58a2db21183b"
+        },
+        {
+          "sha": "f19ec81532bd2f2402cc121b64a8c9dc569b4612",
+          "shortSha": "f19ec81",
+          "message": "build: optimize release pipeline and production hardening",
+          "type": "build",
+          "scope": "",
+          "date": "2026-11-19T02:47:59Z",
+          "author": "Ferrous Digital",
+          "url": "https://github.com/Ferrous-panel/FerrousX/commit/f19ec81532bd2f2402cc121b64a8c9dc569b4612"
+        },
+        {
+          "sha": "34dab72c14e458ae3117caa5913443fa844d8219",
+          "shortSha": "34dab72",
+          "message": "refactor: update telemetry UI and CLI tools",
+          "type": "refactor",
+          "scope": "",
+          "date": "2026-11-19T01:55:40Z",
+          "author": "Ferrous Digital",
+          "url": "https://github.com/Ferrous-panel/FerrousX/commit/34dab72c14e458ae3117caa5913443fa844d8219"
+        },
+        {
+          "sha": "f1954c25576c3fa5752cba6953d5f3676696492c",
+          "shortSha": "f1954c2",
+          "message": "feat: add interactive terminal admin console",
+          "type": "feat",
+          "scope": "",
+          "date": "2026-11-19T00:10:24Z",
+          "author": "Ferrous Digital",
+          "url": "https://github.com/Ferrous-panel/FerrousX/commit/f1954c25576c3fa5752cba6953d5f3676696492c"
+        },
+        {
+          "sha": "e32f3dd4ab13f38442efa5cb8a62d4a8a990723e",
+          "shortSha": "e32f3dd",
+          "message": "chore: update systemd service, config, and scripts",
+          "type": "chore",
+          "scope": "",
+          "date": "2026-11-18T23:56:48Z",
+          "author": "Ferrous Digital",
+          "url": "https://github.com/Ferrous-panel/FerrousX/commit/e32f3dd4ab13f38442efa5cb8a62d4a8a990723e"
+        },
+        {
+          "sha": "1ea9f0aa800270f5273287ea68399ffa34d44a0a",
+          "shortSha": "1ea9f0a",
+          "message": "feat: align FerrousX with Ferrous-Panel v2.5.0",
+          "type": "feat",
+          "scope": "",
+          "date": "2026-11-18T14:57:22Z",
+          "author": "Ferrous Digital",
+          "url": "https://github.com/Ferrous-panel/FerrousX/commit/1ea9f0aa800270f5273287ea68399ffa34d44a0a"
+        }
+      ],
+      "binaryNames": [
+        "ferrousx-bin",
+        "ferrousx-ctl",
+        "ferrousx-admin",
+        "fx"
+      ],
+      "memoryFootprint": "~11.8 MB RSS",
+      "stackLine": "crates/ferrousx • Tokio + Hyper + Rustls 0.23 + Quinn HTTP/3",
+      "coreStack": [
+        "Hyper 1.6 + h2",
+        "Quinn / HTTP/3 QUIC",
+        "Rustls 0.23 (SNI)",
+        "ArcSwap RCU (<50µs)",
+        "64-Shard GCRA WAF",
+        "UDS Admin IPC"
+      ],
+      "docSlugPrimary": "ferrousx-server",
+      "docSlugSecondary": "ferrousx-ipc",
+      "i18n": {
+        "vi": {
+          "roleBadge": "Data Plane · ~11.8 MB",
+          "tagline": "Máy chủ Web, Reverse Proxy, L7 WAF & Edge Cache 100% Safe Rust (HTTP/1.1 · H2 · H3 QUIC)",
+          "summary": "Web Server & Reverse Proxy thế hệ mới kiến trúc Thread-Per-Core thuần Rust, tích hợp bảng điều khiển Terminal tương tác `sudo fx` (`[1]`–`[12]`) và chuyển đổi song hành không gián đoạn với Nginx.",
+          "highlights": [
+            "Mạng Triple-Stack chuẩn Cloudflare: lắng nghe đồng thời TCP :80 (HTTP/1.1), TCP :443 (TLS 1.3/1.2 ALPN h2, tương thích hoàn toàn Cloudflare Full/Strict SSL không lỗi 521) và UDP :443 (HTTP/3 QUIC + Alt-Svc).",
+            "Bảng điều khiển Terminal tương tác (`sudo fx` / `ferrousx-admin`): 12 tác vụ quản trị trực tiếp từ kiểm tra port/epoch, reload RCU, thêm/xóa VHost, `panel-sync`, `pma-restart` đến `repair` và tối ưu nhân `harden` (TCP BBR).",
+            "Nạp nóng Zero-Downtime < 50 µs: hoán đổi con trỏ nguyên tử `ArcSwap<ServerConfig>` qua SIGHUP, file watcher hoặc UDS IPC (`/run/ferrousx/panel-admin.sock` xác thực kép SO_PEERCRED + 256-bit `admin.token`).",
+            "64-Shard IPv4/IPv6 GCRA Rate Limiter & L7 WAF (< 3.5 µs): chặn SQLi, XSS, Path Traversal, Log4Shell, HTTP/2 Rapid Reset (CVE-2023-44487), Httpoxy (CVE-2016-5385) và giả mạo IP qua Trusted Proxy CIDR.",
+            "4 Handler chuyên biệt: `static_spa` (Clean URLs, SPA fallback, precompressed), `reverse_proxy` (WebSocket), `php_fpm` (FastCGI Unix socket) và `redirect_https` ưu tiên ACME HTTP-01."
+          ],
+          "primaryCta": "Xem đặc tả cấu hình FerrousX",
+          "secondaryCta": "Bảng điều khiển `fx` & UDS IPC →"
+        },
+        "en": {
+          "roleBadge": "Data Plane · ~11.8 MB",
+          "tagline": "100% Safe-Rust Web Server, Reverse Proxy, L7 WAF & Edge Cache (HTTP/1.1 · H2 · H3 QUIC)",
+          "summary": "Production-hardened Thread-Per-Core Rust web engine featuring an interactive VPS Terminal Admin Console (`sudo fx` `[1]`–`[12]`) and zero-port-overlap live switching alongside Nginx.",
+          "highlights": [
+            "Triple-Stack Cloudflare-Ready Networking: serves TCP :80 (HTTP/1.1), TCP :443 (TLS 1.3/1.2 ALPN h2 for Cloudflare Full/Strict SSL without Error 521), and UDP :443 (HTTP/3 QUIC RFC 9114 + Alt-Svc).",
+            "Interactive VPS Terminal Admin Console (`sudo fx` / `ferrousx-admin`): 12 instant ops actions covering port/epoch telemetry, config test, RCU reload, VHost add/del, `panel-sync`, `pma-restart`, `repair`, and kernel `harden` (TCP BBR).",
+            "Sub-50µs Lock-Free RCU Hot-Reload: atomic `ArcSwap<ServerConfig>` pointer swaps via SIGHUP, file watcher, or UDS IPC (`/run/ferrousx/panel-admin.sock` with dual SO_PEERCRED + 256-bit `admin.token` auth).",
+            "64-Shard IPv4/IPv6 GCRA Rate Limiter & L7 WAF (< 3.5 µs): blocks SQLi, XSS, Path Traversal, Log4Shell, HTTP/2 Rapid Reset (CVE-2023-44487), Httpoxy (CVE-2016-5385), and XFF spoofing via Trusted Proxy CIDRs.",
+            "4 Dedicated Handlers: `static_spa` (Clean URLs, SPA fallback, precompressed), `reverse_proxy` (WebSocket), `php_fpm` (FastCGI Unix socket), and ACME-first `redirect_https`."
+          ],
+          "primaryCta": "Explore FerrousX Config Spec",
+          "secondaryCta": "`fx` Console & UDS IPC Protocol →"
+        }
+      }
+    }
+  ]
+}

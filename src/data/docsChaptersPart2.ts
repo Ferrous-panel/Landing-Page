@@ -55,11 +55,11 @@ sudo fp webserver nginx`,
     slug: 'databases',
     chapterNumber: 8,
     category: 'Dữ liệu & Dịch vụ',
-    title: 'Cơ sở dữ liệu & Quản trị Kép FerrousAdmin + Myphpadmin',
+    title: 'Cơ sở dữ liệu & Bộ 3 Quản trị FPSql + Myphpadmin + pgAdmin 4',
     summary:
-      'Quản trị MariaDB 11.4, PostgreSQL 17 và SQLite 3 WAL với cơ chế bảo mật mật khẩu qua stdin và kiến trúc Dual-Mode SQL Studio đồng bộ 2 chiều kèm Single Sign-On.',
-    readTime: '6 phút đọc',
-    keywords: ['database', 'mariadb', 'postgresql', 'sqlite', 'phpmyadmin', 'ferrousadmin', 'sso'],
+      'Quản trị MariaDB 11.4, PostgreSQL 17 và SQLite 3 WAL với bảo mật mật khẩu qua stdin, đồng bộ 2 chiều và tự động đăng nhập SSO trên cả 3 giao diện FPSql, Myphpadmin 5.2.3 và pgAdmin 4.',
+    readTime: '7 phút đọc',
+    keywords: ['database', 'mariadb', 'postgresql', 'sqlite', 'phpmyadmin', 'myphpadmin', 'fpsql', 'pgadmin', 'sso'],
     sections: [
       {
         id: 'db-engines-security',
@@ -67,7 +67,7 @@ sudo fp webserver nginx`,
         blocks: [
           {
             type: 'paragraph',
-            text: 'FerrousPanel hỗ trợ khởi tạo database, phân quyền người dùng, duyệt bảng, thực thi truy vấn SQL, import/export tệp `.sql` (lên tới 64 MiB) cho cả MariaDB, PostgreSQL và SQLite 3 (chế độ WAL nhúng thuần Rust).',
+            text: 'FerrousPanel hỗ trợ khởi tạo database, phân quyền người dùng, duyệt bảng, thực thi truy vấn SQL, import/export tệp `.sql` (tải lên tới 128 MiB qua proxy CSDL) cho cả MariaDB, PostgreSQL 17 và SQLite 3 (chế độ WAL nhúng thuần Rust).',
           },
           {
             type: 'callout',
@@ -79,7 +79,7 @@ sudo fp webserver nginx`,
       },
       {
         id: 'dual-mode-studio',
-        heading: '8.2 Kiến trúc Quản trị CSDL Kép (FerrousAdmin + Myphpadmin SSO)',
+        heading: '8.2 Kiến trúc Bộ 3 Quản trị CSDL (FPSql + Myphpadmin + pgAdmin 4 SSO)',
         blocks: [
           {
             type: 'table',
@@ -90,14 +90,19 @@ sudo fp webserver nginx`,
             ],
             rows: [
               {
-                ui: 'FerrousAdmin (Pure-Rust)',
+                ui: 'FPSql & Database (Pure-Rust)',
                 route: '/phpadmin/',
-                feature: 'Trình quản trị SQL siêu nhẹ viết bằng Rust nhúng sẵn trong Panel, duyệt bảng, chạy query, xuất/nhập SQL tức thì không cần PHP.',
+                feature: 'Trình quản trị SQL siêu nhẹ viết thuần Rust nhúng sẵn trong Panel, duyệt bảng, chạy query, xuất/nhập SQL tức thì không cần PHP hay Python.',
               },
               {
                 ui: 'Myphpadmin 5.2.3',
                 route: '/phpmyadmin/',
-                feature: 'Chạy song song với FerrousAdmin, tự động khám phá đồng bộ schema MariaDB hai chiều và hỗ trợ tự động đăng nhập SSO khi quản trị viên đã xác thực vào Panel.',
+                feature: 'Chạy trên worker cô lập cổng không đặc quyền `127.0.0.1:18889`, tự động đồng bộ 2 chiều schema MariaDB, hỗ trợ pmadb và tự động đăng nhập SSO từ phiên Panel.',
+              },
+              {
+                ui: 'pgAdmin 4 (v9.18 Verified)',
+                route: '/pgadmin/',
+                feature: 'Tích hợp pgAdmin 4 chính thức (ghim gói wheel xác thực & cơ chế tự phục hồi namespace), đồng bộ 2 chiều PostgreSQL 17 và tự động đăng nhập SSO một chạm.',
               },
             ],
           },
@@ -268,8 +273,8 @@ sudo fp webserver nginx`,
               { mod: 'Web Engine & IPC', ep: 'GET|PUT /api/webserver · POST /api/webserver/switch · GET|POST /api/ferrousx/ipc/*', desc: 'Quản lý cấu hình Web Server chung, chuyển đổi Nginx ⇄ FerrousX và gửi lệnh UDS IPC.' },
               { mod: 'Websites & Git', ep: 'GET|POST /api/apps · POST /api/apps/{id}/git-deploy · POST /api/apps/{id}/rebuild · PUT /api/apps/{id}/site-settings', desc: 'Triển khai ứng dụng, kéo mã Git mới, biên dịch lại và cấu hình SSL / Rate Limit / Redirect / Auth.' },
               { mod: 'Background Jobs', ep: 'POST /api/jobs/apps/{id}/git-deploy · GET /api/jobs/{id}/poll', desc: 'Thực thi bất đồng bộ cho Git Deploy, Rebuild, Renew SSL và tạo bản sao lưu.' },
-              { mod: 'Databases & PMA', ep: 'GET|POST /api/databases · POST /api/databases/{id}/query · /phpadmin/api/* · /phpmyadmin/api/*', desc: 'Khởi tạo DB, thực thi SQL, xuất/nhập dữ liệu và phục vụ giao diện quản trị CSDL kép.' },
-              { mod: 'Files & SysOps', ep: 'GET|POST /api/files/{app_id} · POST /api/files/{app_id}/remote-download · GET /api/sysops/overview', desc: 'Quản lý tệp SafePath chống SSRF và giám sát tiến trình `/proc`, cổng mạng `ss`, dung lượng đĩa `df`.' },
+              { mod: 'Databases & SQL Studios', ep: 'GET|POST /api/databases · /phpadmin/* · /phpmyadmin/* · /pgadmin/*', desc: 'Khởi tạo DB, thực thi SQL và phục vụ bộ 3 giao diện FPSql, Myphpadmin & pgAdmin 4 kèm SSO.' },
+              { mod: 'Files & SysOps', ep: 'GET|POST /api/files/{app_id} · POST /api/files/{app_id}/remote-download · GET /api/sysops/overview', desc: 'Quản lý tệp SafePath (tự đồng bộ daemon & OPcache khi xóa/sửa) và giám sát `/proc`, `ss`, `df`.' },
               { mod: 'Security & Ops', ep: 'GET /api/security · POST /api/security/ufw · GET|POST /api/mail · GET|POST /api/cpanel/backups', desc: 'Quản lý tường lửa UFW, Fail2ban, FIM scan, máy chủ thư DKIM, Crontab và sao lưu Zstd.' },
             ],
           },
@@ -277,18 +282,18 @@ sudo fp webserver nginx`,
       },
       {
         id: 'capabilities-experimental',
-        heading: '12.2 Cơ chế Live Capabilities & Ba phân hệ Thực nghiệm (Experimental)',
+        heading: '12.2 Cơ chế Live Capabilities & Cài đặt 1 Chạm Edge Cloud',
         blocks: [
           {
             type: 'callout',
             variant: 'warning',
-            title: 'Minh bạch trạng thái với GET /api/capabilities',
-            text: 'Mỗi tính năng được gắn một trong 4 trạng thái thực tế: `ready`, `degraded`, `unavailable` hoặc `experimental`. Các phân hệ `experimental` bên dưới yêu cầu công cụ/nhân mở rộng bên ngoài; khi chưa cài đặt trên VPS, giao diện sẽ hiển thị rõ lý do cùng lệnh cài (`fixHint`) và trả về `HTTP 409 Conflict` khi gọi thực thi.',
+            title: 'Minh bạch trạng thái với GET /api/capabilities & Cài đặt 1 Chạm',
+            text: 'Mỗi tính năng được gắn một trong 4 trạng thái thực tế: `ready`, `degraded`, `unavailable` hoặc `experimental`. Khi chưa cài đặt runtime ngoài trên VPS, giao diện cung cấp nút **Cài đặt Runtime 1 Chạm** (hoặc hiển thị lệnh `fixHint`) và trả về `HTTP 409 Conflict` khi gọi API trực tiếp.',
           },
           {
             type: 'list',
             items: [
-              'Rust Edge Cloud (`edge_cloud_wasi`, `edge_cloud_oci`, `edge_cloud_wireguard`): Yêu cầu `wasmtime` để chạy WASI Preview 2 Workers, `podman` hoặc `docker` cho container OCI, và `wg` (`wireguard-tools`) cho mạng lưới WireGuard Mesh kèm ảnh chụp BLAKE3.',
+              'Rust Edge Cloud (`edge_cloud_wasi`, `edge_cloud_oci`, `edge_cloud_wireguard`): Tích hợp trình cài đặt 1 chạm trực tiếp trên giao diện cho `wasmtime` (WASI Preview 2 Workers), `podman` / `docker` (OCI Containers) và `wireguard-tools` (`wg` Mesh kèm ảnh chụp BLAKE3).',
               'Polyglot FFI Bridge Compiler (`polyglot_ffi`): Yêu cầu cài sẵn `rustc` và `cargo` trên VPS để biên dịch thư viện liên kết động `cdylib` (`libferrous_bridge.so`) kết nối trực tiếp ABI với các ngôn ngữ bậc cao.',
               'eBPF / XDP Anti-DDoS (`ebpf_xdp`): Hiện tại tập trung vào gia cố chống SYN-flood qua `sysctl` và giới hạn tốc độ tầng 7; việc nạp trực tiếp bytecode XDP vào nhân mạng đang ở giai đoạn thử nghiệm và không bật mặc định.',
             ],

@@ -1,12 +1,14 @@
-use crate::docs_data::{doc_summaries, ecosystem_overview};
+use crate::docs_data::doc_summaries;
 use crate::models::{
-    HealthResponse, InstallCommandRequest, InstallCommandResponse, SearchHit, SearchQuery,
-    VhostPreviewRequest, VhostPreviewResponse,
+    HealthResponse, InstallCommandRequest, InstallCommandResponse, LangQuery, SearchHit,
+    SearchQuery, SyncQuery, VhostPreviewRequest, VhostPreviewResponse,
 };
+use crate::upstream_sync::UpstreamSyncCache;
 use actix_web::{web, HttpRequest, HttpResponse};
 use chrono::Utc;
 use rust_embed::RustEmbed;
 use std::path::Path;
+use std::sync::Arc;
 use std::time::Instant;
 
 #[derive(RustEmbed)]
@@ -16,6 +18,7 @@ struct EmbeddedFrontend;
 #[derive(Clone)]
 pub struct AppState {
     pub started_at: Instant,
+    pub sync_cache: Arc<UpstreamSyncCache>,
 }
 
 pub async fn health(state: web::Data<AppState>) -> HttpResponse {
@@ -24,7 +27,9 @@ pub async fn health(state: web::Data<AppState>) -> HttpResponse {
         service: "ferrous-ecosystem-docs",
         version: env!("CARGO_PKG_VERSION"),
         rust_backend: "Actix-Web 4.9 (#![forbid(unsafe_code)])",
-        frontend_stack: "Vite 6 + React 19 + Tailwind CSS v4 (Zero-Node.js Ready)",
+        frontend_stack: "Vite 6 + React 19 + Tailwind CSS v4 (Bilingual VI/EN + Auto-Sync)",
+        i18n_languages: ["vi", "en"],
+        auto_sync_enabled: true,
         git_deploy_ready: true,
         uptime_seconds: state.started_at.elapsed().as_secs(),
         timestamp: Utc::now().to_rfc3339(),
@@ -32,22 +37,35 @@ pub async fn health(state: web::Data<AppState>) -> HttpResponse {
     HttpResponse::Ok().json(resp)
 }
 
-pub async fn get_projects() -> HttpResponse {
-    HttpResponse::Ok().json(ecosystem_overview())
+pub async fn get_upstream_sync(
+    state: web::Data<AppState>,
+    query: web::Query<SyncQuery>,
+) -> HttpResponse {
+    let payload = state.sync_cache.get_snapshot(query.force).await;
+    HttpResponse::Ok().json(payload)
 }
 
-pub async fn list_docs() -> HttpResponse {
-    HttpResponse::Ok().json(doc_summaries())
+pub async fn get_projects(state: web::Data<AppState>) -> HttpResponse {
+    let payload = state.sync_cache.get_snapshot(false).await;
+    HttpResponse::Ok().json(payload)
+}
+
+pub async fn list_docs(query: web::Query<LangQuery>) -> HttpResponse {
+    HttpResponse::Ok().json(doc_summaries(&query.lang))
 }
 
 pub async fn search_docs(query: web::Query<SearchQuery>) -> HttpResponse {
+    let is_en = query.lang.trim().eq_ignore_ascii_case("en");
+    let docs = doc_summaries(&query.lang);
+    let alt_docs = doc_summaries(if is_en { "vi" } else { "en" });
+
     let q = query.q.trim().to_lowercase();
-    let docs = doc_summaries();
     if q.is_empty() {
         let all: Vec<SearchHit> = docs
             .into_iter()
             .map(|d| SearchHit {
                 slug: d.slug,
+                chapter_number: d.chapter_number,
                 category: d.category,
                 title: d.title,
                 summary: d.summary,
@@ -63,8 +81,13 @@ pub async fn search_docs(query: web::Query<SearchQuery>) -> HttpResponse {
         let title_lc = doc.title.to_lowercase();
         let summary_lc = doc.summary.to_lowercase();
         let cat_lc = doc.category.to_lowercase();
-        let mut score = 0u32;
+        let alt_text = alt_docs
+            .iter()
+            .find(|a| a.slug == doc.slug)
+            .map(|a| format!("{} {} {}", a.title, a.summary, a.keywords.join(" ")).to_lowercase())
+            .unwrap_or_default();
 
+        let mut score = 0u32;
         for term in &terms {
             if doc.slug.contains(term) {
                 score += 12;
@@ -81,11 +104,15 @@ pub async fn search_docs(query: web::Query<SearchQuery>) -> HttpResponse {
             if summary_lc.contains(term) {
                 score += 5;
             }
+            if alt_text.contains(term) {
+                score += 3;
+            }
         }
 
         if score > 0 {
             hits.push(SearchHit {
                 slug: doc.slug,
+                chapter_number: doc.chapter_number,
                 category: doc.category,
                 title: doc.title,
                 summary: doc.summary,
@@ -94,12 +121,13 @@ pub async fn search_docs(query: web::Query<SearchQuery>) -> HttpResponse {
         }
     }
 
-    hits.sort_by(|a, b| b.score.cmp(&a.score));
+    hits.sort_by_key(|a| std::cmp::Reverse(a.score));
     HttpResponse::Ok().json(hits)
 }
 
 pub async fn build_install_command(payload: web::Json<InstallCommandRequest>) -> HttpResponse {
     let req = payload.into_inner();
+    let is_en = req.lang.trim().eq_ignore_ascii_case("en");
     let mut flags: Vec<String> = Vec::new();
     let mut warnings: Vec<String> = Vec::new();
 
@@ -116,10 +144,11 @@ pub async fn build_install_command(payload: web::Json<InstallCommandRequest>) ->
     let clean_bind = if bind.is_empty() { "127.0.0.1" } else { bind };
     let port = if req.port == 0 || req.port == 80 || req.port == 443 {
         if req.port == 80 || req.port == 443 {
-            warnings.push(
-                "Cổng 80 và 443 được dành riêng cho Website trên FerrousX/Nginx; tự động chuyển cổng Panel về 8443."
-                    .to_string(),
-            );
+            warnings.push(if is_en {
+                "Ports 80 and 443 are reserved for websites on FerrousX/Nginx; Panel port automatically reset to 8443.".to_string()
+            } else {
+                "Cổng 80 và 443 được dành riêng cho Website trên FerrousX/Nginx; tự động chuyển cổng Panel về 8443.".to_string()
+            });
         }
         8443
     } else {
@@ -129,10 +158,11 @@ pub async fn build_install_command(payload: web::Json<InstallCommandRequest>) ->
     if clean_bind != "127.0.0.1" && clean_bind != "::1" {
         flags.push(format!("--bind {clean_bind}"));
         if req.domain.trim().is_empty() {
-            warnings.push(
-                "Cảnh báo bảo mật: Bind công khai (0.0.0.0) không kèm domain HTTPS sẽ truyền HTTP không mã hóa cho đến khi chạy `sudo fp ssl`."
-                    .to_string(),
-            );
+            warnings.push(if is_en {
+                "Security notice: Public bind (0.0.0.0) without an HTTPS domain transmits unencrypted HTTP until you run `sudo fp ssl`.".to_string()
+            } else {
+                "Cảnh báo bảo mật: Bind công khai (0.0.0.0) không kèm domain HTTPS sẽ truyền HTTP không mã hóa cho đến khi chạy `sudo fp ssl`.".to_string()
+            });
         }
     }
 
@@ -175,7 +205,8 @@ pub async fn build_install_command(payload: web::Json<InstallCommandRequest>) ->
     } else if !req.domain.trim().is_empty() {
         format!("sudo fp ssl {}", req.domain.trim())
     } else {
-        format!("sudo fp ssl --self-signed && echo 'https://<VPS_IP>:{port}{entrance}'")
+        let ent_display = if entrance.is_empty() { "/panel" } else { entrance };
+        format!("sudo fp ssl --self-signed && echo 'https://<VPS_IP>:{port}{ent_display}'")
     };
 
     let update_cmd = if engine == "ferrousx" {
@@ -202,16 +233,21 @@ fn sanitize_domain(raw: &str) -> String {
     if cleaned.contains('.') {
         cleaned
     } else {
-        "docs.ferrouspanel.dev".to_string()
+        "app.ferrouspanel.dev".to_string()
     }
 }
 
 pub async fn preview_vhost(payload: web::Json<VhostPreviewRequest>) -> HttpResponse {
     let req = payload.into_inner();
+    let is_en = req.lang.trim().eq_ignore_ascii_case("en");
     let domain = sanitize_domain(&req.domain);
     let slug = domain.replace('.', "-");
     let fw = req.framework.trim();
-    let port = if req.internal_port == 0 { 8080 } else { req.internal_port };
+    let port = if req.internal_port == 0 {
+        8080
+    } else {
+        req.internal_port
+    };
 
     let is_static = fw.contains("Static") || fw.contains("Vite");
     let is_php = fw.contains("PHP");
@@ -257,8 +293,12 @@ pub async fn preview_vhost(payload: web::Json<VhostPreviewRequest>) -> HttpRespo
     );
 
     let nginx_location = match mode_kind {
-        "static_spa" => "    location / {\n        try_files $uri $uri/ /index.html;\n    }".to_string(),
-        "php_fpm" => "    location / {\n        try_files $uri $uri/ /index.php?$query_string;\n    }\n    location ~ \\.php$ {\n        include snippets/fastcgi-php.conf;\n        fastcgi_pass unix:/run/php/php8.3-fpm.sock;\n    }".to_string(),
+        "static_spa" => {
+            "    location / {\n        try_files $uri $uri/ /index.html;\n    }".to_string()
+        }
+        "php_fpm" => {
+            "    location / {\n        try_files $uri $uri/ /index.php?$query_string;\n    }\n    location ~ \\.php$ {\n        include snippets/fastcgi-php.conf;\n        fastcgi_pass unix:/run/php/php8.3-fpm.sock;\n    }".to_string()
+        }
         _ => {
             let ws_lines = if req.websocket_enabled {
                 "\n        proxy_http_version 1.1;\n        proxy_set_header Upgrade $http_upgrade;\n        proxy_set_header Connection \"upgrade\";"
@@ -290,13 +330,19 @@ pub async fn preview_vhost(payload: web::Json<VhostPreviewRequest>) -> HttpRespo
     );
 
     let exec_start = if fw.contains("Rust") {
-        format!("/www/wwwroot/{domain}/target/release/ferrous-ecosystem-docs")
+        format!("/www/wwwroot/{domain}/target/release/app")
     } else if fw.contains("Next.js") {
         format!("/usr/local/bin/bun /www/wwwroot/{domain}/.next/standalone/server.js")
-    } else if is_static {
-        "# Static SPA served natively by FerrousX / Nginx (no systemd daemon needed)".to_string()
-    } else if is_php {
-        "# Managed via php8.3-fpm.service Unix socket".to_string()
+    } else if is_static || is_php {
+        if is_en {
+            format!(
+                "# Mode {mode_kind} is served directly by FerrousX / Nginx (no auxiliary systemd daemon required)"
+            )
+        } else {
+            format!(
+                "# Chế độ {mode_kind} được phục vụ trực tiếp bởi FerrousX / Nginx (không cần tiến trình systemd phụ)"
+            )
+        }
     } else {
         "/usr/local/bin/bun --bun run start".to_string()
     };

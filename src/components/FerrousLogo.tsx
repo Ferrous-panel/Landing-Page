@@ -7,13 +7,13 @@ interface FerrousLogoProps {
 
 export const FerrousLogo: React.FC<FerrousLogoProps> = ({ size = 'md', subtitle }) => {
   const iconClass = {
-    sm: 'w-7 h-7',
+    sm: 'w-8 h-8',
     md: 'w-9 h-9',
     lg: 'w-12 h-12',
   }[size];
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span className="inline-flex items-center gap-2.5 select-none min-w-0">
       <svg
         viewBox="0 0 64 64"
         fill="none"
@@ -46,12 +46,12 @@ export const FerrousLogo: React.FC<FerrousLogoProps> = ({ size = 'md', subtitle 
         <path d="M36 36h6v8h-6v-8Z" fill="#F97316" />
         <circle cx="41" cy="24.25" r="2.25" fill="#FB923C" />
       </svg>
-      <span className="flex flex-col leading-none">
-        <span className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
+      <span className="flex flex-col leading-none min-w-0">
+        <span className="text-[15px] sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white font-display truncate">
           Ferrous<span className="text-orange-600 dark:text-orange-500">Ecosystem</span>
         </span>
         {subtitle && (
-          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+          <span className="hidden min-[380px]:block text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 truncate">
             {subtitle}
           </span>
         )}

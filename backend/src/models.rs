@@ -8,34 +8,11 @@ pub struct HealthResponse {
     pub version: &'static str,
     pub rust_backend: &'static str,
     pub frontend_stack: &'static str,
+    pub i18n_languages: [&'static str; 2],
+    pub auto_sync_enabled: bool,
     pub git_deploy_ready: bool,
     pub uptime_seconds: u64,
     pub timestamp: String,
-}
-
-#[derive(Debug, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ProjectCard {
-    pub id: &'static str,
-    pub name: &'static str,
-    pub tagline: &'static str,
-    pub version: &'static str,
-    pub license: &'static str,
-    pub repo_url: &'static str,
-    pub binary_names: Vec<&'static str>,
-    pub memory_footprint: &'static str,
-    pub core_stack: Vec<&'static str>,
-    pub highlights: Vec<&'static str>,
-}
-
-#[derive(Debug, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct EcosystemOverview {
-    pub version: &'static str,
-    pub rust_min_version: &'static str,
-    pub supported_os: Vec<&'static str>,
-    pub supported_arch: Vec<&'static str>,
-    pub projects: Vec<ProjectCard>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -53,6 +30,7 @@ pub struct DocSummary {
 #[serde(rename_all = "camelCase")]
 pub struct SearchHit {
     pub slug: &'static str,
+    pub chapter_number: u8,
     pub category: &'static str,
     pub title: &'static str,
     pub summary: &'static str,
@@ -61,9 +39,25 @@ pub struct SearchHit {
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct LangQuery {
+    #[serde(default = "default_lang")]
+    pub lang: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SyncQuery {
+    #[serde(default)]
+    pub force: bool,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SearchQuery {
     #[serde(default)]
     pub q: String,
+    #[serde(default = "default_lang")]
+    pub lang: String,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -85,6 +79,12 @@ pub struct InstallCommandRequest {
     pub no_js_toolchain: bool,
     #[serde(default)]
     pub no_swap: bool,
+    #[serde(default = "default_lang")]
+    pub lang: String,
+}
+
+fn default_lang() -> String {
+    "vi".to_string()
 }
 
 fn default_engine() -> String {
@@ -131,10 +131,12 @@ pub struct VhostPreviewRequest {
     pub memory_limit_mb: u64,
     #[serde(default)]
     pub git_repo_url: String,
+    #[serde(default = "default_lang")]
+    pub lang: String,
 }
 
 fn default_preview_domain() -> String {
-    "docs.ferrouspanel.dev".to_string()
+    "app.ferrouspanel.dev".to_string()
 }
 
 fn default_preview_framework() -> String {

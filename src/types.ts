@@ -1,4 +1,6 @@
-export type PageRoute = 'showcase' | 'docs' | 'git-guide';
+export type Language = 'vi' | 'en';
+
+export type PageRoute = 'showcase' | 'docs';
 
 export interface DocTableColumn {
   header: string;
@@ -36,6 +38,97 @@ export interface DocChapter {
   sections: DocSection[];
 }
 
+export interface UpstreamCommit {
+  sha: string;
+  shortSha: string;
+  message: string;
+  type: string;
+  scope: string;
+  date: string;
+  author: string;
+  url: string;
+}
+
+export interface UpstreamRelease {
+  tagName: string;
+  name: string;
+  publishedAt: string;
+  url: string;
+}
+
+export interface ProjectLocalizedInfo {
+  roleBadge: string;
+  tagline: string;
+  summary: string;
+  highlights: string[];
+  primaryCta: string;
+  secondaryCta: string;
+}
+
+export interface SyncedProject {
+  id: 'ferrous-panel' | 'ferrousx' | string;
+  name: string;
+  owner: string;
+  repo: string;
+  repoUrl: string;
+  description: string;
+  version: string;
+  rustVersion: string;
+  edition: string;
+  license: string;
+  defaultBranch: string;
+  stars: number;
+  forks: number;
+  openIssues: number;
+  pushedAt: string;
+  latestRelease: UpstreamRelease | null;
+  latestCommit: UpstreamCommit | null;
+  recentCommits: UpstreamCommit[];
+  binaryNames: string[];
+  memoryFootprint: string;
+  stackLine: string;
+  coreStack: string[];
+  docSlugPrimary: string;
+  docSlugSecondary: string;
+  i18n: {
+    vi: ProjectLocalizedInfo;
+    en: ProjectLocalizedInfo;
+  };
+}
+
+export interface EcosystemMetric {
+  label: string;
+  value: string;
+  detail: string;
+}
+
+export interface ComparisonRow {
+  criterion: string;
+  ferrous: string;
+  legacy: string;
+}
+
+export interface EcosystemSnapshot {
+  schemaVersion: number;
+  syncedAt: string;
+  syncSource: string;
+  ecosystem: {
+    version: string;
+    rustMinVersion: string;
+    supportedOs: string[];
+    supportedArch: string[];
+    metrics: {
+      vi: EcosystemMetric[];
+      en: EcosystemMetric[];
+    };
+    comparisonRows: {
+      vi: ComparisonRow[];
+      en: ComparisonRow[];
+    };
+  };
+  projects: SyncedProject[];
+}
+
 export interface InstallBuilderInput {
   engine: 'ferrousx' | 'nginx';
   bind: string;
@@ -45,6 +138,7 @@ export interface InstallBuilderInput {
   prebuiltBinary: boolean;
   noJsToolchain: boolean;
   noSwap: boolean;
+  lang?: Language;
 }
 
 export interface InstallBuilderOutput {
@@ -63,6 +157,7 @@ export interface VhostPreviewInput {
   rateLimitRps: number;
   memoryLimitMb: number;
   gitRepoUrl: string;
+  lang?: Language;
 }
 
 export interface VhostPreviewOutput {

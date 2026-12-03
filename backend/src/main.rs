@@ -3,11 +3,14 @@
 mod docs_data;
 mod handlers;
 mod models;
+mod upstream_sync;
 
 use actix_web::{middleware::Logger, web, App, HttpServer};
 use handlers::AppState;
+use std::sync::Arc;
 use std::time::Instant;
 use tracing_subscriber::EnvFilter;
+use upstream_sync::UpstreamSyncCache;
 
 fn init_tracing() {
     let filter = EnvFilter::try_from_default_env()
@@ -38,14 +41,22 @@ async fn main() -> std::io::Result<()> {
         .unwrap_or_else(|| "127.0.0.1".to_string());
     let port = read_env_u16("PORT", 8080);
 
+    let sync_cache = Arc::new(UpstreamSyncCache::new());
     let state = web::Data::new(AppState {
         started_at: Instant::now(),
+        sync_cache: sync_cache.clone(),
+    });
+
+    // Warm upstream GitHub cache asynchronously on startup without delaying HTTP bind
+    let bg_cache = sync_cache.clone();
+    tokio::spawn(async move {
+        let _ = bg_cache.get_snapshot(true).await;
     });
 
     tracing::info!(
         bind = %format!("{host}:{port}"),
         version = env!("CARGO_PKG_VERSION"),
-        "starting FerrousPanel & FerrousX showcase + docs server (Actix-Web)"
+        "starting FerrousPanel & FerrousX bilingual showcase + docs server (Actix-Web)"
     );
 
     HttpServer::new(move || {
@@ -56,6 +67,11 @@ async fn main() -> std::io::Result<()> {
             .service(
                 web::scope("/api/v1")
                     .route("/health", web::get().to(handlers::health))
+                    .route("/upstream-sync", web::get().to(handlers::get_upstream_sync))
+                    .route(
+                        "/upstream-sync",
+                        web::post().to(handlers::get_upstream_sync),
+                    )
                     .route("/projects", web::get().to(handlers::get_projects))
                     .route("/docs", web::get().to(handlers::list_docs))
                     .route("/search", web::get().to(handlers::search_docs))
