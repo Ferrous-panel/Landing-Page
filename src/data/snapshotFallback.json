@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAt": "2026-12-03T08:25:07.802Z",
+  "syncedAt": "2026-12-03T13:59:19.897Z",
   "syncSource": "github-upstream",
   "ecosystem": {
     "version": "2.5.0",
@@ -141,8 +141,8 @@
       "defaultBranch": "main",
       "stars": 1,
       "forks": 0,
-      "openIssues": 0,
-      "pushedAt": "2026-11-28T06:01:08Z",
+      "openIssues": 1,
+      "pushedAt": "2026-12-03T10:27:25Z",
       "latestRelease": null,
       "latestCommit": {
         "sha": "dc951ae99ef92e0b2ff38fd444c5c34c043607bb",
@@ -278,8 +278,8 @@
       "defaultBranch": "main",
       "stars": 1,
       "forks": 0,
-      "openIssues": 0,
-      "pushedAt": "2026-11-19T12:40:13Z",
+      "openIssues": 1,
+      "pushedAt": "2026-12-03T10:33:37Z",
       "latestRelease": null,
       "latestCommit": {
         "sha": "48659720268e99940c8c8026c4ba58a2db21183b",
