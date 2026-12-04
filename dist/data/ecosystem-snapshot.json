@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAt": "2026-12-04T07:09:58.967Z",
+  "syncedAt": "2026-12-04T13:12:11.835Z",
   "syncSource": "github-upstream",
   "ecosystem": {
     "version": "2.5.0",
@@ -142,19 +142,29 @@
       "stars": 1,
       "forks": 0,
       "openIssues": 1,
-      "pushedAt": "2026-12-04T03:45:15Z",
+      "pushedAt": "2026-12-04T12:57:31Z",
       "latestRelease": null,
       "latestCommit": {
-        "sha": "bdf37f0ec9ba03bcf48993c70e1867e71ce02edb",
-        "shortSha": "bdf37f0",
-        "message": "Add image to README",
-        "type": "update",
-        "scope": "",
-        "date": "2026-12-04T03:45:15Z",
-        "author": "Ferrous",
-        "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/bdf37f0ec9ba03bcf48993c70e1867e71ce02edb"
+        "sha": "859cb68d3df0550d96eddfd9ff0f24579c659165",
+        "shortSha": "859cb68",
+        "message": "feat(panel): switch FPSql route to /FPDatabase, fix pgAdmin HTTP/2 cookie preferences 401, and upgrade File Manager v2.0",
+        "type": "feat",
+        "scope": "panel",
+        "date": "2026-12-04T12:57:04Z",
+        "author": "FerrousPanel Contributors",
+        "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/859cb68d3df0550d96eddfd9ff0f24579c659165"
       },
       "recentCommits": [
+        {
+          "sha": "859cb68d3df0550d96eddfd9ff0f24579c659165",
+          "shortSha": "859cb68",
+          "message": "feat(panel): switch FPSql route to /FPDatabase, fix pgAdmin HTTP/2 cookie preferences 401, and upgrade File Manager v2.0",
+          "type": "feat",
+          "scope": "panel",
+          "date": "2026-12-04T12:57:04Z",
+          "author": "FerrousPanel Contributors",
+          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/859cb68d3df0550d96eddfd9ff0f24579c659165"
+        },
         {
           "sha": "bdf37f0ec9ba03bcf48993c70e1867e71ce02edb",
           "shortSha": "bdf37f0",
@@ -204,16 +214,6 @@
           "date": "2026-11-27T10:16:40Z",
           "author": "FerrousPanel Contributors",
           "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/346aa6b4c564d170090bbf6dffab291de4ee1ccc"
-        },
-        {
-          "sha": "018fe7dc357936e40705cb06268e77f1f70aab8d",
-          "shortSha": "018fe7d",
-          "message": "feat(edge,ui): add 1-click Edge Cloud runtime installers and fix mobile topbar scroll",
-          "type": "feat",
-          "scope": "edge,ui",
-          "date": "2026-11-27T05:15:57Z",
-          "author": "FerrousPanel Contributors",
-          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/018fe7dc357936e40705cb06268e77f1f70aab8d"
         }
       ],
       "binaryNames": [
