@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAt": "2026-12-03T13:59:19.897Z",
+  "syncedAt": "2026-12-04T07:09:58.967Z",
   "syncSource": "github-upstream",
   "ecosystem": {
     "version": "2.5.0",
@@ -142,19 +142,29 @@
       "stars": 1,
       "forks": 0,
       "openIssues": 1,
-      "pushedAt": "2026-12-03T10:27:25Z",
+      "pushedAt": "2026-12-04T03:45:15Z",
       "latestRelease": null,
       "latestCommit": {
-        "sha": "dc951ae99ef92e0b2ff38fd444c5c34c043607bb",
-        "shortSha": "dc951ae",
-        "message": "fix(update): replace pipe sed delimiter colliding with Rust || operator",
-        "type": "fix",
-        "scope": "update",
-        "date": "2026-11-28T06:01:06Z",
-        "author": "FerrousPanel Contributors",
-        "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/dc951ae99ef92e0b2ff38fd444c5c34c043607bb"
+        "sha": "bdf37f0ec9ba03bcf48993c70e1867e71ce02edb",
+        "shortSha": "bdf37f0",
+        "message": "Add image to README",
+        "type": "update",
+        "scope": "",
+        "date": "2026-12-04T03:45:15Z",
+        "author": "Ferrous",
+        "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/bdf37f0ec9ba03bcf48993c70e1867e71ce02edb"
       },
       "recentCommits": [
+        {
+          "sha": "bdf37f0ec9ba03bcf48993c70e1867e71ce02edb",
+          "shortSha": "bdf37f0",
+          "message": "Add image to README",
+          "type": "update",
+          "scope": "",
+          "date": "2026-12-04T03:45:15Z",
+          "author": "Ferrous",
+          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/bdf37f0ec9ba03bcf48993c70e1867e71ce02edb"
+        },
         {
           "sha": "dc951ae99ef92e0b2ff38fd444c5c34c043607bb",
           "shortSha": "dc951ae",
@@ -204,16 +214,6 @@
           "date": "2026-11-27T05:15:57Z",
           "author": "FerrousPanel Contributors",
           "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/018fe7dc357936e40705cb06268e77f1f70aab8d"
-        },
-        {
-          "sha": "f68b792a095d19b713bf5c28ac9089047b08b61d",
-          "shortSha": "f68b792",
-          "message": "fix(cli,updater): prevent 64 KiB stdout truncation of update.sh during fp update",
-          "type": "fix",
-          "scope": "cli,updater",
-          "date": "2026-11-27T04:54:35Z",
-          "author": "FerrousPanel Contributors",
-          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/f68b792a095d19b713bf5c28ac9089047b08b61d"
         }
       ],
       "binaryNames": [
@@ -270,7 +270,7 @@
       "owner": "Ferrous-panel",
       "repo": "FerrousX",
       "repoUrl": "https://github.com/Ferrous-panel/FerrousX",
-      "description": "FerrousX Web Server",
+      "description": "High-performance, security-hardened Rust web server & reverse proxy (HTTP/1.1, HTTP/2, HTTP/3 QUIC) with built-in WAF, PHP-FPM FastCGI, SNI/Let's Encrypt and zero-downtime hot reload — the native engine for Ferrous-Panel.",
       "version": "0.1.0",
       "rustVersion": "1.85",
       "edition": "2024",
@@ -279,19 +279,69 @@
       "stars": 1,
       "forks": 0,
       "openIssues": 1,
-      "pushedAt": "2026-12-03T10:33:37Z",
+      "pushedAt": "2026-12-04T04:29:29Z",
       "latestRelease": null,
       "latestCommit": {
-        "sha": "48659720268e99940c8c8026c4ba58a2db21183b",
-        "shortSha": "4865972",
-        "message": "refactor: standardize environment configuration management",
-        "type": "refactor",
+        "sha": "72adb1b5e61aaa81a5fbf384ab08ec642b7697d3",
+        "shortSha": "72adb1b",
+        "message": "docs: rewrite README in English and document Ferrous-Panel parity features",
+        "type": "docs",
         "scope": "",
-        "date": "2026-11-19T12:40:12Z",
+        "date": "2026-12-04T04:29:28Z",
         "author": "Ferrous Digital",
-        "url": "https://github.com/Ferrous-panel/FerrousX/commit/48659720268e99940c8c8026c4ba58a2db21183b"
+        "url": "https://github.com/Ferrous-panel/FerrousX/commit/72adb1b5e61aaa81a5fbf384ab08ec642b7697d3"
       },
       "recentCommits": [
+        {
+          "sha": "72adb1b5e61aaa81a5fbf384ab08ec642b7697d3",
+          "shortSha": "72adb1b",
+          "message": "docs: rewrite README in English and document Ferrous-Panel parity features",
+          "type": "docs",
+          "scope": "",
+          "date": "2026-12-04T04:29:28Z",
+          "author": "Ferrous Digital",
+          "url": "https://github.com/Ferrous-panel/FerrousX/commit/72adb1b5e61aaa81a5fbf384ab08ec642b7697d3"
+        },
+        {
+          "sha": "6e12db4ffd8015089956a21c232a8bcd0715449e",
+          "shortSha": "6e12db4",
+          "message": "Merge pull request #2 from Ferrous-panel/sync/ferrous-panel-dc951ae",
+          "type": "update",
+          "scope": "",
+          "date": "2026-12-04T04:22:42Z",
+          "author": "Ferrous",
+          "url": "https://github.com/Ferrous-panel/FerrousX/commit/6e12db4ffd8015089956a21c232a8bcd0715449e"
+        },
+        {
+          "sha": "8d71ebc155e0be47d7057dfec032f31e895117fe",
+          "shortSha": "8d71ebc",
+          "message": "fix(ci): shellcheck SC2034 in repair.sh (export AUTO_YES)",
+          "type": "fix",
+          "scope": "ci",
+          "date": "2026-12-04T04:17:19Z",
+          "author": "Ferrous Digital",
+          "url": "https://github.com/Ferrous-panel/FerrousX/commit/8d71ebc155e0be47d7057dfec032f31e895117fe"
+        },
+        {
+          "sha": "113f0da77f51c4f9683b0e0fa82327e0c044faae",
+          "shortSha": "113f0da",
+          "message": "fix(ci): allow deprecated rustls ring::default_provider (rustls >= 0.23.47)",
+          "type": "fix",
+          "scope": "ci",
+          "date": "2026-12-04T04:14:32Z",
+          "author": "Ferrous Digital",
+          "url": "https://github.com/Ferrous-panel/FerrousX/commit/113f0da77f51c4f9683b0e0fa82327e0c044faae"
+        },
+        {
+          "sha": "23092a95115efad4c7111e48ee8952117ec34a02",
+          "shortSha": "23092a9",
+          "message": "sync: port Ferrous-Panel FerrousX updates (up to dc951ae) natively",
+          "type": "sync",
+          "scope": "",
+          "date": "2026-12-04T04:08:05Z",
+          "author": "Ferrous Digital",
+          "url": "https://github.com/Ferrous-panel/FerrousX/commit/23092a95115efad4c7111e48ee8952117ec34a02"
+        },
         {
           "sha": "48659720268e99940c8c8026c4ba58a2db21183b",
           "shortSha": "4865972",
@@ -301,56 +351,6 @@
           "date": "2026-11-19T12:40:12Z",
           "author": "Ferrous Digital",
           "url": "https://github.com/Ferrous-panel/FerrousX/commit/48659720268e99940c8c8026c4ba58a2db21183b"
-        },
-        {
-          "sha": "f19ec81532bd2f2402cc121b64a8c9dc569b4612",
-          "shortSha": "f19ec81",
-          "message": "build: optimize release pipeline and production hardening",
-          "type": "build",
-          "scope": "",
-          "date": "2026-11-19T02:47:59Z",
-          "author": "Ferrous Digital",
-          "url": "https://github.com/Ferrous-panel/FerrousX/commit/f19ec81532bd2f2402cc121b64a8c9dc569b4612"
-        },
-        {
-          "sha": "34dab72c14e458ae3117caa5913443fa844d8219",
-          "shortSha": "34dab72",
-          "message": "refactor: update telemetry UI and CLI tools",
-          "type": "refactor",
-          "scope": "",
-          "date": "2026-11-19T01:55:40Z",
-          "author": "Ferrous Digital",
-          "url": "https://github.com/Ferrous-panel/FerrousX/commit/34dab72c14e458ae3117caa5913443fa844d8219"
-        },
-        {
-          "sha": "f1954c25576c3fa5752cba6953d5f3676696492c",
-          "shortSha": "f1954c2",
-          "message": "feat: add interactive terminal admin console",
-          "type": "feat",
-          "scope": "",
-          "date": "2026-11-19T00:10:24Z",
-          "author": "Ferrous Digital",
-          "url": "https://github.com/Ferrous-panel/FerrousX/commit/f1954c25576c3fa5752cba6953d5f3676696492c"
-        },
-        {
-          "sha": "e32f3dd4ab13f38442efa5cb8a62d4a8a990723e",
-          "shortSha": "e32f3dd",
-          "message": "chore: update systemd service, config, and scripts",
-          "type": "chore",
-          "scope": "",
-          "date": "2026-11-18T23:56:48Z",
-          "author": "Ferrous Digital",
-          "url": "https://github.com/Ferrous-panel/FerrousX/commit/e32f3dd4ab13f38442efa5cb8a62d4a8a990723e"
-        },
-        {
-          "sha": "1ea9f0aa800270f5273287ea68399ffa34d44a0a",
-          "shortSha": "1ea9f0a",
-          "message": "feat: align FerrousX with Ferrous-Panel v2.5.0",
-          "type": "feat",
-          "scope": "",
-          "date": "2026-11-18T14:57:22Z",
-          "author": "Ferrous Digital",
-          "url": "https://github.com/Ferrous-panel/FerrousX/commit/1ea9f0aa800270f5273287ea68399ffa34d44a0a"
         }
       ],
       "binaryNames": [
