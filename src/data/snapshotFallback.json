@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAt": "2026-12-07T13:06:22.933Z",
+  "syncedAt": "2026-12-07T19:01:25.921Z",
   "syncSource": "github-upstream",
   "ecosystem": {
     "version": "2.5.0",
@@ -142,19 +142,29 @@
       "stars": 1,
       "forks": 0,
       "openIssues": 0,
-      "pushedAt": "2026-12-07T09:13:43Z",
+      "pushedAt": "2026-12-07T14:11:45Z",
       "latestRelease": null,
       "latestCommit": {
-        "sha": "589cc27f832445853730da5fa3f016082901e59f",
-        "shortSha": "589cc27",
-        "message": "Harden website setup, backend features, and modernize Pure-Rust Panel UI",
-        "type": "update",
-        "scope": "",
-        "date": "2026-12-07T09:10:20Z",
+        "sha": "94c3dc4b9ba4eeab34962f14f0f8d3ff6f71abe3",
+        "shortSha": "94c3dc4",
+        "message": "feat(branding): redesign Ferrous-Panel & FerrousX brand identity and integrate new logo",
+        "type": "feat",
+        "scope": "branding",
+        "date": "2026-12-07T14:11:43Z",
         "author": "FerrousPanel Contributors",
-        "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/589cc27f832445853730da5fa3f016082901e59f"
+        "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/94c3dc4b9ba4eeab34962f14f0f8d3ff6f71abe3"
       },
       "recentCommits": [
+        {
+          "sha": "94c3dc4b9ba4eeab34962f14f0f8d3ff6f71abe3",
+          "shortSha": "94c3dc4",
+          "message": "feat(branding): redesign Ferrous-Panel & FerrousX brand identity and integrate new logo",
+          "type": "feat",
+          "scope": "branding",
+          "date": "2026-12-07T14:11:43Z",
+          "author": "FerrousPanel Contributors",
+          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/94c3dc4b9ba4eeab34962f14f0f8d3ff6f71abe3"
+        },
         {
           "sha": "589cc27f832445853730da5fa3f016082901e59f",
           "shortSha": "589cc27",
@@ -204,16 +214,6 @@
           "date": "2026-11-28T05:48:06Z",
           "author": "FerrousPanel Contributors",
           "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/c1ac85e25be2e8a341cbc5fe532fd1645ab7c7a3"
-        },
-        {
-          "sha": "2052fc2224667700da04b260b02cf5d953b7084a",
-          "shortSha": "2052fc2",
-          "message": "fix(files,apps): ensure File Manager delete removes symlinks/read-only artifacts and syncs live web server, build root, systemd daemon & PHP OPcache",
-          "type": "fix",
-          "scope": "files,apps",
-          "date": "2026-11-28T04:39:52Z",
-          "author": "FerrousPanel Contributors",
-          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/2052fc2224667700da04b260b02cf5d953b7084a"
         }
       ],
       "binaryNames": [
