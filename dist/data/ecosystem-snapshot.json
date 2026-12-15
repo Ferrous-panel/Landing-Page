@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "syncedAt": "2026-12-07T19:01:25.921Z",
+  "syncedAt": "2026-12-15T09:43:52.951Z",
   "syncSource": "github-upstream",
   "ecosystem": {
     "version": "2.5.0",
@@ -142,19 +142,49 @@
       "stars": 1,
       "forks": 0,
       "openIssues": 0,
-      "pushedAt": "2026-12-07T14:11:45Z",
+      "pushedAt": "2026-12-15T04:46:06Z",
       "latestRelease": null,
       "latestCommit": {
-        "sha": "94c3dc4b9ba4eeab34962f14f0f8d3ff6f71abe3",
-        "shortSha": "94c3dc4",
-        "message": "feat(branding): redesign Ferrous-Panel & FerrousX brand identity and integrate new logo",
+        "sha": "2fb3a5edf15d4089dea2eaac31ab3a99b1535669",
+        "shortSha": "2fb3a5e",
+        "message": "feat(ferrous-cms): integrate 1-click FerrousCMS deploy, per-site fcms_<slug> isolation, and health/backup/update lifecycle",
         "type": "feat",
-        "scope": "branding",
-        "date": "2026-12-07T14:11:43Z",
+        "scope": "ferrous-cms",
+        "date": "2026-12-15T04:46:04Z",
         "author": "FerrousPanel Contributors",
-        "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/94c3dc4b9ba4eeab34962f14f0f8d3ff6f71abe3"
+        "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/2fb3a5edf15d4089dea2eaac31ab3a99b1535669"
       },
       "recentCommits": [
+        {
+          "sha": "2fb3a5edf15d4089dea2eaac31ab3a99b1535669",
+          "shortSha": "2fb3a5e",
+          "message": "feat(ferrous-cms): integrate 1-click FerrousCMS deploy, per-site fcms_<slug> isolation, and health/backup/update lifecycle",
+          "type": "feat",
+          "scope": "ferrous-cms",
+          "date": "2026-12-15T04:46:04Z",
+          "author": "FerrousPanel Contributors",
+          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/2fb3a5edf15d4089dea2eaac31ab3a99b1535669"
+        },
+        {
+          "sha": "c6cebf1878e79990dd4bc46bcda4672212b6ec20",
+          "shortSha": "c6cebf1",
+          "message": "feat(zero-node): enable full-stack Zero-Node.js builds and runtime for deployed apps",
+          "type": "feat",
+          "scope": "zero-node",
+          "date": "2026-12-14T10:09:20Z",
+          "author": "FerrousPanel Contributors",
+          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/c6cebf1878e79990dd4bc46bcda4672212b6ec20"
+        },
+        {
+          "sha": "b4eae54b633b204607f9f704fc629d63a1a3826c",
+          "shortSha": "b4eae54",
+          "message": "security: full audit remediation, public native Rustls HTTPS default, and README update",
+          "type": "security",
+          "scope": "",
+          "date": "2026-12-14T09:32:27Z",
+          "author": "FerrousPanel Contributors",
+          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/b4eae54b633b204607f9f704fc629d63a1a3826c"
+        },
         {
           "sha": "94c3dc4b9ba4eeab34962f14f0f8d3ff6f71abe3",
           "shortSha": "94c3dc4",
@@ -184,36 +214,6 @@
           "date": "2026-12-04T12:57:04Z",
           "author": "FerrousPanel Contributors",
           "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/859cb68d3df0550d96eddfd9ff0f24579c659165"
-        },
-        {
-          "sha": "bdf37f0ec9ba03bcf48993c70e1867e71ce02edb",
-          "shortSha": "bdf37f0",
-          "message": "Add image to README",
-          "type": "update",
-          "scope": "",
-          "date": "2026-12-04T03:45:15Z",
-          "author": "Ferrous",
-          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/bdf37f0ec9ba03bcf48993c70e1867e71ce02edb"
-        },
-        {
-          "sha": "dc951ae99ef92e0b2ff38fd444c5c34c043607bb",
-          "shortSha": "dc951ae",
-          "message": "fix(update): replace pipe sed delimiter colliding with Rust || operator",
-          "type": "fix",
-          "scope": "update",
-          "date": "2026-11-28T06:01:06Z",
-          "author": "FerrousPanel Contributors",
-          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/dc951ae99ef92e0b2ff38fd444c5c34c043607bb"
-        },
-        {
-          "sha": "c1ac85e25be2e8a341cbc5fe532fd1645ab7c7a3",
-          "shortSha": "c1ac85e",
-          "message": "fix(pgadmin): pin verified 9.18 wheel bundles, fix namespace bootstrap & auto-heal",
-          "type": "fix",
-          "scope": "pgadmin",
-          "date": "2026-11-28T05:48:06Z",
-          "author": "FerrousPanel Contributors",
-          "url": "https://github.com/Ferrous-panel/Ferrous-Panel/commit/c1ac85e25be2e8a341cbc5fe532fd1645ab7c7a3"
         }
       ],
       "binaryNames": [
